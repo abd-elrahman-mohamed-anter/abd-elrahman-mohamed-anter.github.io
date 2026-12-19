@@ -62,6 +62,7 @@ export default function Hero({ site }) {
             {p.headline}
           </motion.h1>
           <motion.p {...up(0.45)} className="mt-7 max-w-xl text-lg leading-relaxed text-zinc-400">{p.bio}</motion.p>
+          {p.now && <motion.p {...up(0.5)} className="mt-4 font-mono text-sm text-zinc-300" dir="ltr"><span className="accent">●</span> {p.now}</motion.p>}
           <motion.div {...up(0.55)} className="mt-6 font-mono text-sm text-zinc-500" dir="ltr">
             <span className="accent">$</span> deploy --with <span className="text-zinc-100">{typed}</span><span className="animate-blink accent">▍</span>
           </motion.div>

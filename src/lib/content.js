@@ -10,6 +10,7 @@ export const SITE = {
     location: 'Egypt · open to relocation',
     available: true,
     availableText: 'Open to DevOps and cloud roles',
+    now: 'DevOps / Server Administrator at CodeForce · Sep 2026 – Present',
     principle: 'Operations first, automation second.',
     photo: 'abdelrahman.jpg',
     email: 'abdoomohamed4567@gmail.com',
@@ -41,6 +42,7 @@ export const SITE = {
       company: 'CodeForce',
       from: 'Sep 2026',
       to: 'Present',
+      tag: 'Work',
       note: 'Support production Odoo 17 platforms for 100+ customers on Linux, Docker, PostgreSQL and Nginx. Deploy and migrate customer platforms with module validation, and manage users, roles and access. Take PostgreSQL backups and test the restores. First responder on incidents such as HTTP 502 outages behind the reverse proxy. Migrated host-level Nginx sites to Nginx Proxy Manager in Docker. Write the Bash automation and keep the runbooks current.'
     },
     {

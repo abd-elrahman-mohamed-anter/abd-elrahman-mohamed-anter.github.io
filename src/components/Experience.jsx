@@ -2,6 +2,18 @@ import { motion, useScroll, useSpring } from 'framer-motion';
 import { useRef } from 'react';
 import { Section, reveal } from './ui.jsx';
 
+const MONTHS = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
+// "Sep 2026" to now, as "3 months" or "1 yr 2 mo". Only for entries that are still running.
+function since(from) {
+  const [m, y] = String(from || '').toLowerCase().split(/\s+/);
+  const mi = MONTHS.indexOf((m || '').slice(0, 3));
+  if (mi < 0 || !+y) return '';
+  const n = new Date(); const total = (n.getFullYear() - +y) * 12 + n.getMonth() - mi + 1;
+  if (total < 1) return '';
+  const yrs = Math.floor(total / 12), mo = total % 12;
+  return [yrs && `${yrs} yr`, mo && `${mo} ${mo === 1 ? 'month' : 'months'}`].filter(Boolean).join(' ');
+}
+
 export default function Experience({ id, label, site }) {
   const ref = useRef(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start 75%', 'end 50%'] });
@@ -13,7 +25,7 @@ export default function Experience({ id, label, site }) {
         <motion.div className="absolute start-[7px] top-0 w-px origin-top" style={{ background: 'var(--accent)', scaleY: h, height: '100%' }} aria-hidden="true" />
         <ol className="flex flex-col gap-12">
           {site.experience.map((e, i) => {
-            const dates = [e.from, e.to].filter(Boolean).join(' — ');
+            const dates = [e.from, e.to].filter(Boolean).join(' — ') + (e.to === 'Present' && since(e.from) ? ` · ${since(e.from)}` : '');
             return (
               <motion.li key={i} {...reveal(i)} className="relative">
                 <span className="absolute -start-8 top-1.5 h-[15px] w-[15px] rounded-full border-2 bg-ink-950" style={{ borderColor: 'var(--accent)' }} aria-hidden="true" />
