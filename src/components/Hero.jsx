@@ -1,5 +1,5 @@
 import { Component, lazy, Suspense, useEffect, useState } from 'react';
-import { Icon, CvButton } from './ui.jsx';
+import { Icon, CvButton, asset } from './ui.jsx';
 
 const Scene3D = lazy(() => import('./Scene3D.jsx'));
 
@@ -89,10 +89,24 @@ export default function Hero({ site }) {
 
       <div className="page relative flex min-h-svh flex-col justify-center pb-6 pt-12 sm:pt-14">
         <div className="max-w-measure lg:w-7/12">
-          <p className="enter eyebrow">
-            <span className="me-1 inline-block h-1 w-1 rounded-full bg-accent align-middle" aria-hidden="true" />
-            {p.title} · {p.location}
-          </p>
+          <div className="enter flex items-center gap-2">
+            {p.photo && (
+              <img
+                src={asset(p.photo)}
+                alt=""
+                width="48"
+                height="48"
+                className="h-10 w-10 shrink-0 rounded-full object-cover object-top ring-1 ring-accent/60 ring-offset-2 ring-offset-ink-950 sm:h-12 sm:w-12"
+              />
+            )}
+            <div className="flex flex-col gap-0.5">
+              <p className="text-sm font-medium text-fg">{p.name}</p>
+              <p className="eyebrow">
+                <span className="me-1 inline-block h-1 w-1 rounded-full bg-accent align-middle" aria-hidden="true" />
+                {p.title}
+              </p>
+            </div>
+          </div>
           <h1 id="hero-title" className="enter enter-2 mt-2 text-balance text-5xl font-semibold tracking-tight text-fg sm:text-6xl lg:text-[68px] lg:leading-[1.04]">
             {lead}{tail && <span className="hero-accent-text">{tail}</span>}
           </h1>
@@ -110,7 +124,7 @@ export default function Hero({ site }) {
           </div>
           {p.available && (
             <p className="enter enter-5 mt-3 flex items-center gap-1 text-sm text-muted">
-              <span className="h-1 w-1 rounded-full bg-accent" aria-hidden="true" />{p.availableText}
+              <span className="h-1 w-1 rounded-full bg-accent" aria-hidden="true" />{p.location} · {p.availableText}
             </p>
           )}
         </div>
