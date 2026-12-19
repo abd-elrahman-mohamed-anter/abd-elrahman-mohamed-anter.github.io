@@ -1,50 +1,44 @@
 import { useState } from 'react';
-import { motion } from 'framer-motion';
-import { useT } from '../lib/i18n.js';
-import { Section, reveal, Icon } from './ui.jsx';
+import { Section, Icon, CvButton } from './ui.jsx';
 
+// No backend: the form composes the message in the visitor's own mail app.
 export default function Contact({ id, label, site }) {
-  const t = useT(); const p = site.profile;
-  const [state, setState] = useState('idle');
-
-  // No backend: the form composes the message in his own mail app.
+  const p = site.profile;
+  const [sent, setSent] = useState(false);
   const submit = e => {
     e.preventDefault();
     const f = new FormData(e.target);
-    const subject = `Portfolio — ${f.get('name')}`;
-    const body = `${f.get('body')}\n\n— ${f.get('name')}\n${f.get('email')}`;
-    setState('sending');
+    const subject = `Portfolio: ${f.get('name')}`;
+    const body = `${f.get('body')}\n\n${f.get('name')}\n${f.get('email')}`;
     window.location.href = `mailto:${p.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    setState('sent');
+    setSent(true);
   };
-  const field = 'w-full rounded-xl border border-white/10 bg-ink-950/60 px-4 py-3 text-white placeholder:text-zinc-600 outline-none transition focus:border-[var(--accent)] focus:ring-4 focus:ring-[rgb(var(--accent-rgb)/.12)]';
+  const field = 'min-h-tap w-full rounded border border-line bg-ink-950 px-2 py-1 text-base text-fg';
   return (
-    <Section id={id} label={label} kicker="07">
-      <motion.div {...reveal(0)} className="card grid gap-10 p-7 sm:p-12 lg:grid-cols-5">
-        <div className="pointer-events-none absolute -end-32 -top-32 h-96 w-96 rounded-full opacity-20 blur-3xl" style={{ background: 'var(--accent)' }} aria-hidden="true" />
-        <div className="relative flex flex-col gap-5 lg:col-span-2">
-          <h3 className="text-4xl font-semibold tracking-tight text-white">{site.contactTitle}</h3>
-          <p className="text-zinc-400">{p.availableText}</p>
-          <div className="mt-2 flex flex-col gap-3 text-sm">
-            {p.email && <a href={`mailto:${p.email}`} dir="ltr" className="flex items-center gap-3 text-zinc-300 hover:text-white"><Icon name="mail" />{p.email}</a>}
-            {p.phone && <a href={`tel:${p.phone.replace(/\s/g, '')}`} dir="ltr" className="flex items-center gap-3 text-zinc-300 hover:text-white"><Icon name="phone" />{p.phone}</a>}
-            {p.linkedin && <a href={p.linkedin} target="_blank" rel="noopener" className="flex items-center gap-3 text-zinc-300 hover:text-white"><Icon name="linkedin" />LinkedIn</a>}
-            {p.github && <a href={p.github} target="_blank" rel="noopener" className="flex items-center gap-3 text-zinc-300 hover:text-white"><Icon name="github" />GitHub</a>}
-          </div>
+    <Section id={id} label={label} kicker="07" band>
+      <div className="grid gap-6 lg:grid-cols-12">
+        <div className="reveal flex flex-col gap-3 lg:col-span-5">
+          <p className="text-3xl font-semibold tracking-tight text-fg">{site.contactTitle}</p>
+          <p className="text-base text-muted">{p.availableText}</p>
+          <ul className="flex flex-col">
+            {p.email && <li><a href={`mailto:${p.email}`} className="link flex min-h-tap items-center gap-1 text-base text-fg"><Icon name="mail" size={20} />{p.email}</a></li>}
+            {p.linkedin && <li><a href={p.linkedin} target="_blank" rel="noopener" className="link flex min-h-tap items-center gap-1 text-base text-fg"><Icon name="linkedin" size={20} />LinkedIn</a></li>}
+            {p.github && <li><a href={p.github} target="_blank" rel="noopener" className="link flex min-h-tap items-center gap-1 text-base text-fg"><Icon name="github" size={20} />GitHub</a></li>}
+          </ul>
+          <div><CvButton p={p} /></div>
         </div>
-        <form onSubmit={submit} className="relative flex flex-col gap-4 lg:col-span-3">
-          <div className="grid gap-4 sm:grid-cols-2">
-            <label className="flex flex-col gap-2 text-sm text-zinc-400">{t('name')}<input name="name" required maxLength={100} autoComplete="name" className={field} /></label>
-            <label className="flex flex-col gap-2 text-sm text-zinc-400">{t('email')}<input name="email" type="email" required maxLength={150} autoComplete="email" className={field} /></label>
+        <form onSubmit={submit} className="reveal flex flex-col gap-2 lg:col-span-7">
+          <div className="grid gap-2 sm:grid-cols-2">
+            <label className="flex flex-col gap-1 text-sm text-muted">Name<input name="name" required maxLength={100} autoComplete="name" className={field} /></label>
+            <label className="flex flex-col gap-1 text-sm text-muted">Email<input name="email" type="email" required maxLength={150} autoComplete="email" className={field} /></label>
           </div>
-          <label className="flex flex-col gap-2 text-sm text-zinc-400">{t('msg')}<textarea name="body" required rows={5} maxLength={3000} className={field} /></label>
-          <div className="flex flex-wrap items-center gap-4">
-            <button type="submit" disabled={state === 'sending'} className="btn-primary disabled:opacity-60">{t('send')}<Icon name="arrow" size={16} /></button>
-            <p role="status" className="text-sm accent">{state === 'sent' ? t('sent') : ''}</p>
+          <label className="flex flex-col gap-1 text-sm text-muted">Message<textarea name="body" required rows={5} maxLength={3000} className={field} /></label>
+          <div className="flex flex-wrap items-center gap-2">
+            <button type="submit" className="btn-ghost">Send message<Icon name="right" /></button>
+            <p role="status" className="text-sm text-muted">{sent ? 'Your email app should be open with the message ready.' : 'Opens your email app. There is no backend.'}</p>
           </div>
-          <p className="font-mono text-[11px] text-zinc-600">{t('formNote')}</p>
         </form>
-      </motion.div>
+      </div>
     </Section>
   );
 }

@@ -6,7 +6,7 @@ export const SITE = {
     name: 'Abdelrahman Mohamed Anter',
     title: 'DevOps · Cloud & Infrastructure',
     headline: 'I build cloud infrastructure, and I run it in production.',
-    bio: 'I support production Odoo platforms for more than 100 customers: Linux servers, Docker, PostgreSQL and Nginx, backups I have restored, and incidents I handle end to end. AWS-certified, two formal DevOps and Linux programs, and five detailed projects in Terraform, Kubernetes and CI/CD.',
+    bio: 'I own production Linux servers for more than 100 customers: Docker, PostgreSQL, Nginx and Odoo, backups I have restored, and incidents I handle end to end. AWS-certified, trained at two institutions, and five detailed projects in Terraform, Kubernetes and CI/CD.',
     location: 'Egypt · open to relocation',
     available: true,
     availableText: 'Open to DevOps and cloud roles',
@@ -17,7 +17,9 @@ export const SITE = {
     phone: '',
     github: 'https://github.com/abd-elrahman-mohamed-anter',
     linkedin: 'https://www.linkedin.com/in/abd-elrahman-mohamed-anter',
-    cv: './Abdelrahman-Mohamed_CV.pdf'
+    // Leave cvDocx empty until a Word file is added to public/; the button only offers formats that exist.
+    cv: 'Abdelrahman-Mohamed_CV.pdf',
+    cvDocx: ''
   },
   theme: { style: 'midnight', accent: '#4CB782', font: 'Inter', lang: 'en' },
   sections: [
@@ -32,9 +34,8 @@ export const SITE = {
   // Only numbers that can be defended in an interview.
   stats: [
     { value: '100+', label: 'Customers on the production platforms I support' },
-    { value: '18', label: 'Public project repositories on GitHub' },
     { value: '1', label: 'AWS certification' },
-    { value: '2', label: 'Formal training programs: DEPI and NTI' }
+    { value: '2', label: 'Training institutions: DEPI and NTI' }
   ],
   experience: [
     {
@@ -91,7 +92,7 @@ export const PROJECTS = [
     id: 'p0',
     order: 1,
     featured: true,
-    image: './diagrams/graduation.svg',
+    image: 'diagrams/graduation.svg',
     flow: ['Terraform', 'EKS', 'OWASP ZAP', 'CloudWatch'],
     title: 'Automated web vulnerability scanning platform on AWS',
     tags: 'AWS, Terraform, EKS, EC2, Docker, Nginx, PostgreSQL, OWASP ZAP, CloudWatch',
@@ -104,7 +105,7 @@ export const PROJECTS = [
   {
     id: 'p1',
     order: 2,
-    image: './diagrams/azure-gitops.svg',
+    image: 'diagrams/azure-gitops.svg',
     flow: ['commit', 'Azure DevOps', 'ACR', 'Argo CD', 'AKS'],
     title: 'GitOps delivery from Azure DevOps to AKS',
     tags: 'Azure DevOps, AKS, ACR, Argo CD, Docker, Bash',
@@ -117,7 +118,7 @@ export const PROJECTS = [
   {
     id: 'p2',
     order: 3,
-    image: './diagrams/eks-argocd.svg',
+    image: 'diagrams/eks-argocd.svg',
     flow: ['Terraform', 'EKS', 'Argo CD', 'Prometheus'],
     title: 'EKS with Terraform, Argo CD and Prometheus',
     tags: 'Terraform, EKS, Argo CD, Prometheus, Grafana, MySQL, Jenkins',
@@ -130,7 +131,7 @@ export const PROJECTS = [
   {
     id: 'p3',
     order: 4,
-    image: './diagrams/k8s-local.svg',
+    image: 'diagrams/k8s-local.svg',
     flow: ['MySQL', 'PetClinic', 'Prometheus', 'Grafana'],
     title: 'Full stack on Kubernetes with MySQL and dashboards',
     tags: 'Kubernetes, Minikube, MySQL, Prometheus, Grafana, Ingress',
@@ -143,7 +144,7 @@ export const PROJECTS = [
   {
     id: 'p4',
     order: 5,
-    image: './diagrams/gitlab-terraform.svg',
+    image: 'diagrams/gitlab-terraform.svg',
     flow: ['commit', 'GitLab CI', 'Terraform', 'AWS'],
     title: 'Terraform modules driven by GitLab CI',
     tags: 'Terraform, GitLab CI, S3 backend, DynamoDB, AWS',

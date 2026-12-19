@@ -1,9 +1,9 @@
-import { useEffect, useState } from 'react';
-import { motion } from 'framer-motion';
-import { Section, reveal, Icon } from './ui.jsx';
+import { useRef, useState } from 'react';
+import { Section, Icon } from './ui.jsx';
 
-// The restore drill, as he actually runs it. Nothing here is tooling he does not
-// use: pg_dump, a scratch PostgreSQL container, Odoo itself, the filestore, the runbook.
+// The signature section: the restore drill, as he actually runs it. A proper tab
+// set (arrow keys, Home, End), a progress rail, copyable commands and the pass
+// condition for each step. It never advances on its own.
 
 const STEPS = [
   {
@@ -27,102 +27,117 @@ const STEPS = [
   {
     title: 'Check the data',
     note: 'Row counts on the tables that matter, read next to the source database. A restore that is missing half its rows still finishes cleanly, so the counts are the actual test.',
-    cmds: ['psql -h 127.0.0.1 -p 5544 -U postgres -d <scratch_db> -c \\',
+    cmds: [
+      'psql -h 127.0.0.1 -p 5544 -U postgres -d <scratch_db> -c \\',
       '  "select relname, n_live_tup from pg_stat_user_tables \\',
-      '   order by n_live_tup desc limit 10;"'],
+      '   order by n_live_tup desc limit 10;"'
+    ],
     check: 'The counts line up with the source, allowing for what changed since the dump was taken.'
   },
   {
     title: 'Start Odoo against it',
     note: 'The restored database is handed to Odoo itself. If a module is broken or the schema is short, it fails here rather than in a customer’s browser.',
-    cmds: ['odoo -d <scratch_db> --db_host=127.0.0.1 --db_port=5544 \\',
+    cmds: [
+      'odoo -d <scratch_db> --db_host=127.0.0.1 --db_port=5544 \\',
       '  --db_user=postgres --db_password=<temp> --stop-after-init',
       'psql -h 127.0.0.1 -p 5544 -U postgres -d <scratch_db> -c \\',
-      '  "select name, state from ir_module_module where state = \'installed\';"'],
+      '  "select name, state from ir_module_module where state = \'installed\';"'
+    ],
     check: 'Every module that was installed is still installed, and the log has no traceback.'
   },
   {
     title: 'Match the filestore, then record it',
-    note: 'Attachments live on disk, not in the dump, so the filestore has to be restored alongside the database and match it. Odoo names the folder after the database, so it goes under the scratch database’s name, never over the live one. The result goes into the runbook, so the next person knows this backup is good before they need it.',
-    cmds: ['du -sh /backups/filestore/<customer_db>',
+    note: 'Attachments live on disk, not in the dump, so the filestore is restored alongside the database, under the scratch database’s name and never over the live one. The result goes into the runbook, so the next person knows this backup is good before they need it.',
+    cmds: [
+      'du -sh /backups/filestore/<customer_db>',
       'rsync -a /backups/filestore/<customer_db>/ \\',
-      '  /var/lib/odoo/filestore/<scratch_db>/'],
+      '  /var/lib/odoo/filestore/<scratch_db>/'
+    ],
     check: 'An attachment opens in the restored instance, and the runbook carries the date and the result.'
   }
 ];
 
+const pad = n => String(n).padStart(2, '0');
+
+function CopyButton({ text }) {
+  const [done, setDone] = useState(false);
+  const copy = async () => {
+    try { await navigator.clipboard.writeText(text); setDone(true); setTimeout(() => setDone(false), 1600); } catch {}
+  };
+  return (
+    <button type="button" onClick={copy} className="btn-ghost min-h-tap px-2 text-xs">
+      <Icon name={done ? 'check' : 'copy'} />{done ? 'Copied' : 'Copy'}
+    </button>
+  );
+}
+
 export default function Restore({ id, label }) {
   const [active, setActive] = useState(0);
-
-  useEffect(() => {
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const id = setInterval(() => setActive(a => (a + 1) % STEPS.length), 3400);
-    return () => clearInterval(id);
-  }, []);
-
+  const tabs = useRef([]);
+  const go = i => { const n = (i + STEPS.length) % STEPS.length; setActive(n); tabs.current[n]?.focus(); };
+  const onKey = e => {
+    const k = { ArrowRight: active + 1, ArrowDown: active + 1, ArrowLeft: active - 1, ArrowUp: active - 1, Home: 0, End: STEPS.length - 1 }[e.key];
+    if (k !== undefined) { e.preventDefault(); go(k); }
+  };
   const step = STEPS[active];
+  const script = step.cmds.join('\n');
 
   return (
-    <Section id={id} label={label} kicker="03">
-      <motion.div {...reveal(0)} className="card overflow-hidden">
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.06] px-5 py-3.5">
-          <span className="font-mono text-sm text-zinc-300">restore drill</span>
-          <span className="font-mono text-xs text-zinc-500">PostgreSQL · filestore · Odoo</span>
+    <Section id={id} label={label} kicker="03" band
+      intro="A backup only counts once it has been restored. This is the drill I run, step by step, with the check that decides whether each step passed.">
+      <div className="reveal card overflow-hidden bg-ink-950">
+        {/* Progress rail: one fill, driven by the selected step. */}
+        <div className="h-px bg-line" aria-hidden="true">
+          <div className="h-px origin-left bg-accent transition-transform" style={{ transform: `scaleX(${(active + 1) / STEPS.length})` }} />
         </div>
 
-        {/* step track */}
-        <div className="grid grid-cols-1 gap-px bg-white/[0.06] md:grid-cols-5">
-          {STEPS.map((s, i) => {
-            const on = i === active;
-            return (
-              <button
-                key={s.title}
-                type="button"
-                onClick={() => setActive(i)}
-                aria-current={on ? 'step' : undefined}
-                className={`group flex items-center gap-3 bg-ink-900 px-4 py-4 text-start transition-colors md:flex-col md:items-start md:gap-2 ${on ? 'bg-ink-850' : 'hover:bg-ink-850/60'}`}
-              >
-                <span
-                  className="grid h-7 w-7 shrink-0 place-items-center rounded-full border font-mono text-[11px] transition-colors duration-500"
-                  style={on ? { background: 'rgb(var(--accent-rgb) / .18)', borderColor: 'var(--accent)', color: 'var(--accent)' } : { borderColor: 'rgba(255,255,255,.12)', color: '#a1a1aa' }}
-                >
-                  {String(i + 1).padStart(2, '0')}
-                </span>
-                <span className={`text-sm leading-snug transition-colors duration-500 ${on ? 'text-white' : 'text-zinc-400 group-hover:text-zinc-200'}`}>{s.title}</span>
-              </button>
-            );
-          })}
-        </div>
-
-        {/* detail */}
-        <div className="grid gap-px bg-white/[0.06] lg:grid-cols-12">
-          <div className="min-w-0 bg-ink-900 p-5 sm:p-7 lg:col-span-8">
-            <motion.div key={active} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.35 }}>
-              <p className="eyebrow">step {String(active + 1).padStart(2, '0')} / {String(STEPS.length).padStart(2, '0')}</p>
-              <h3 className="mt-2 text-xl font-semibold tracking-tight text-white sm:text-2xl">{step.title}</h3>
-              <p className="mt-2 max-w-2xl leading-relaxed text-zinc-400">{step.note}</p>
-              <div className="mt-5 w-full max-w-full overflow-x-auto rounded-xl border border-white/[0.07] bg-ink-950 p-4 font-mono text-xs leading-6 text-zinc-300" dir="ltr">
-                {step.cmds.map((c, i) => (
-                  <div key={i} className="whitespace-pre">{i === 0 ? <span className="accent">$ </span> : <span className="text-zinc-700">  </span>}{c}</div>
-                ))}
-              </div>
-            </motion.div>
+        <div className="grid lg:grid-cols-12">
+          <div role="tablist" aria-label="Restore drill steps" aria-orientation="vertical" onKeyDown={onKey}
+            className="grid grid-cols-5 border-b border-line lg:col-span-4 lg:grid-cols-1 lg:content-start lg:border-b-0 lg:border-e">
+            {STEPS.map((s, i) => {
+              const on = i === active, done = i < active;
+              return (
+                <button key={s.title} ref={el => (tabs.current[i] = el)} type="button" role="tab" id={`rd-tab-${i}`}
+                  aria-selected={on} aria-controls="rd-panel" tabIndex={on ? 0 : -1} onClick={() => setActive(i)}
+                  className={`flex min-h-6 items-center justify-center gap-2 border-line px-2 text-start transition lg:justify-start lg:border-b lg:py-2 ${on ? 'bg-ink-900' : 'hover:bg-ink-900'}`}>
+                  <span className={`grid h-4 w-4 shrink-0 place-items-center rounded-full border font-mono text-xs ${on ? 'border-accent text-accent' : done ? 'border-muted text-fg' : 'border-line text-muted'}`}>
+                    {done ? <Icon name="check" size={14} /> : pad(i + 1)}
+                  </span>
+                  <span className={`hidden text-sm lg:inline ${on ? 'font-medium text-fg underline decoration-accent decoration-2 underline-offset-8' : 'text-muted'}`}>{s.title}</span>
+                </button>
+              );
+            })}
           </div>
 
-          <div className="flex min-w-0 flex-col justify-between gap-6 bg-ink-900 p-5 sm:p-7 lg:col-span-4">
+          <div id="rd-panel" role="tabpanel" aria-labelledby={`rd-tab-${active}`} className="flex min-w-0 flex-col gap-3 p-3 sm:p-5 lg:col-span-8">
             <div>
-              <p className="eyebrow">what counts as passed</p>
-              <motion.div key={active} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.35 }} className="mt-3 flex items-start gap-3">
-                <span className="mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-lg bg-white/5 accent"><Icon name="check" size={15} /></span>
-                <p className="text-sm leading-relaxed text-zinc-300">{step.check}</p>
-              </motion.div>
+              <p className="eyebrow">Step {pad(active + 1)} of {pad(STEPS.length)}</p>
+              <h3 className="mt-1 text-2xl font-semibold tracking-tight text-fg">{step.title}</h3>
+              <p className="prose-body mt-1">{step.note}</p>
             </div>
-            <p className="border-s-2 ps-3 font-mono text-xs leading-relaxed text-zinc-500" style={{ borderColor: 'var(--accent)' }}>
-              A dump only counts once it has been restored.
-            </p>
+
+            <figure className="card min-w-0 overflow-hidden bg-ink-950">
+              <figcaption className="flex items-center justify-between gap-2 border-b border-line ps-2">
+                <span className="font-mono text-xs text-muted">bash</span>
+                <CopyButton text={script} />
+              </figcaption>
+              <pre className="overflow-x-auto p-2 font-mono text-sm text-fg"><code>{step.cmds.map((c, i) => (
+                <span key={i} className="block">{i === 0 || !step.cmds[i - 1].endsWith('\\') ? <span className="text-muted">$ </span> : '  '}{c}</span>
+              ))}</code></pre>
+            </figure>
+
+            <div className="flex items-start gap-1 border-t border-line pt-2">
+              <Icon name="check" size={20} className="text-accent" />
+              <p className="max-w-measure text-base text-fg"><span className="text-muted">Passes when </span>{step.check.charAt(0).toLowerCase() + step.check.slice(1)}</p>
+            </div>
+
+            <div className="flex items-center justify-between gap-2">
+              <button type="button" onClick={() => go(active - 1)} disabled={active === 0} className="btn-ghost disabled:opacity-40">Previous</button>
+              <button type="button" onClick={() => go(active + 1)} disabled={active === STEPS.length - 1} className="btn-ghost disabled:opacity-40">Next step<Icon name="right" /></button>
+            </div>
           </div>
         </div>
-      </motion.div>
+      </div>
     </Section>
   );
 }
