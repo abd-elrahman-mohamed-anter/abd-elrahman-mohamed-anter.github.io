@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 800" width="1600" height="800" role="img" aria-label="Full stack on Kubernetes with MySQL and dashboards">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#6b7385"/></marker>
+<pattern id="gr" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#ffffff" stroke-opacity=".035"/></pattern></defs>
+<style>.t{font:600 22px Inter,'Segoe UI',Arial,sans-serif;fill:#f4f4f5}.ta{fill:#4CB782}.s{font:15px 'JetBrains Mono',Consolas,monospace;fill:#9aa1b2}.g{font:600 18px 'JetBrains Mono',Consolas,monospace;fill:#8b93a7}.l{font:14px 'JetBrains Mono',Consolas,monospace;fill:#4CB782}.h{font:700 30px Inter,'Segoe UI',Arial,sans-serif;fill:#fff}.hs{font:17px 'JetBrains Mono',Consolas,monospace;fill:#8b93a7}</style>
+<rect width="1600" height="800" fill="#07090e"/><rect width="1600" height="800" fill="url(#gr)"/>
+<text x="40" y="50" class="h">Full stack on Kubernetes with MySQL and dashboards</text><text x="40" y="78" class="hs">Minikube: PetClinic on a MySQL StatefulSet, with Prometheus, Grafana and nginx Ingress</text>
+<rect x="40" y="350" width="150" height="90" rx="12" fill="#141821" stroke="#303747" stroke-width="1.6"/>
+<text x="115.0" y="402.0" text-anchor="middle" class="t">Browser</text>
+<rect x="220" y="100" width="1340" height="640" rx="18" fill="#0d1017" stroke="#2b3140" stroke-dasharray="6 6"/>
+<text x="240" y="130" class="g">Minikube cluster</text>
+<rect x="250" y="350" width="200" height="90" rx="12" fill="#10231a" stroke="#4CB782" stroke-width="1.6"/>
+<text x="350.0" y="382" text-anchor="middle" class="t ta">nginx Ingress</text>
+<text x="350.0" y="408" text-anchor="middle" class="s">host-based routing</text>
+<polyline points="190,395 250,395" fill="none" stroke="#6b7385" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="540" y="150" width="260" height="100" rx="12" fill="#141821" stroke="#303747" stroke-width="1.6"/>
+<text x="670.0" y="182" text-anchor="middle" class="t">petclinic.local</text>
+<text x="670.0" y="208" text-anchor="middle" class="s">PetClinic · Deployment</text>
+<rect x="540" y="350" width="260" height="100" rx="12" fill="#141821" stroke="#303747" stroke-width="1.6"/>
+<text x="670.0" y="382" text-anchor="middle" class="t">prometheus.local</text>
+<text x="670.0" y="408" text-anchor="middle" class="s">Prometheus</text>
+<rect x="540" y="550" width="260" height="100" rx="12" fill="#141821" stroke="#303747" stroke-width="1.6"/>
+<text x="670.0" y="582" text-anchor="middle" class="t">grafana.local</text>
+<text x="670.0" y="608" text-anchor="middle" class="s">Grafana · 2 dashboards</text>
+<polyline points="450,380 495,380 495,200 540,200" fill="none" stroke="#6b7385" stroke-width="2" marker-end="url(#ah)"/>
+<polyline points="450,395 540,395" fill="none" stroke="#6b7385" stroke-width="2" marker-end="url(#ah)"/>
+<polyline points="450,410 495,410 495,600 540,600" fill="none" stroke="#6b7385" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="1000" y="150" width="280" height="100" rx="12" fill="#141821" stroke="#303747" stroke-width="1.6"/>
+<text x="1140.0" y="182" text-anchor="middle" class="t">MySQL</text>
+<text x="1140.0" y="208" text-anchor="middle" class="s">StatefulSet · PVC · Secret</text>
+<rect x="1000" y="350" width="280" height="100" rx="12" fill="#141821" stroke="#303747" stroke-width="1.6"/>
+<text x="1140.0" y="382" text-anchor="middle" class="t">mysqld-exporter</text>
+<text x="1140.0" y="408" text-anchor="middle" class="s">init container waits for</text>
+<text x="1140.0" y="428" text-anchor="middle" class="s">MySQL</text>
+<polyline points="800,200 1000,200" fill="none" stroke="#6b7385" stroke-width="2" marker-end="url(#ah)"/>
+<text x="900" y="184" text-anchor="middle" class="l">JDBC</text>
+<polyline points="800,400 1000,400" fill="none" stroke="#6b7385" stroke-width="2" marker-end="url(#ah)"/>
+<text x="900" y="384" text-anchor="middle" class="l">scrape</text>
+<polyline points="1140,350 1140,250" fill="none" stroke="#6b7385" stroke-width="2" marker-end="url(#ah)"/>
+<polyline points="670,350 670,250" fill="none" stroke="#6b7385" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#ah)"/>
+<text x="760" y="305" text-anchor="middle" class="l">scrape /actuator</text>
+<polyline points="670,550 670,450" fill="none" stroke="#6b7385" stroke-width="2" marker-end="url(#ah)"/>
+<text x="700" y="505" text-anchor="middle" class="l">query</text>
+</svg>
