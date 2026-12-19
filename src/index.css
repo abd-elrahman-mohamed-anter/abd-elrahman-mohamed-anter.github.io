@@ -34,11 +34,69 @@
 /* Reveal is an enhancement only. Nothing is hidden by default: an element below
    the fold plays a short rise when it first scrolls in, and only when the user
    has not asked for reduced motion. With JavaScript off, nothing ever hides. */
-@media (prefers-reduced-motion: no-preference) {
-  .reveal.is-in { animation: rise 200ms cubic-bezier(0, 0, 0.2, 1) both; }
-}
-@keyframes rise { from { opacity: 0; transform: translateY(8px); } }
+/* No scroll reveal: content paints immediately. The earlier animation blinked
+   every card from opacity 0 the first time it entered the viewport, which read as
+   flicker on fast scrolling. */
+.reveal.is-in { animation: none; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 0ms !important; animation: none !important; scroll-behavior: auto !important; }
 }
+
+/* ---------------------------------------------------------------------------
+   Hero depth, glow and entrance. Everything here is decoration on top of a
+   fully visible base state: with reduced motion the global rule above removes
+   the animations and the hero simply renders complete, nothing is hidden.
+   --------------------------------------------------------------------------- */
+.hero-grid {
+  background-image:
+    linear-gradient(to right, rgb(255 255 255 / 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.045) 1px, transparent 1px);
+  background-size: 64px 64px;
+  -webkit-mask-image: radial-gradient(80% 70% at 50% 30%, #000 0%, transparent 76%);
+  mask-image: radial-gradient(80% 70% at 50% 30%, #000 0%, transparent 76%);
+}
+.hero-glow {
+  background: radial-gradient(closest-side, rgb(76 183 130 / 0.22), rgb(76 183 130 / 0.07) 55%, transparent 100%);
+  filter: blur(6px);
+}
+.hero-glow-soft {
+  background: radial-gradient(closest-side, rgb(76 183 130 / 0.14), transparent 100%);
+  filter: blur(24px);
+}
+.hero-accent-text {
+  background-image: linear-gradient(94deg, #8BDDB2 0%, #4CB782 52%, #3EA271 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@keyframes orbit-cw { to { transform: rotate(360deg); } }
+@keyframes orbit-ccw { to { transform: rotate(-360deg); } }
+@keyframes node-pulse { 0%, 100% { opacity: 0.3; } 50% { opacity: 1; } }
+@keyframes rise-in { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+
+.orbit-cw { animation: orbit-cw 64s linear infinite; transform-origin: 50% 50%; }
+.orbit-ccw { animation: orbit-ccw 92s linear infinite; transform-origin: 50% 50%; }
+.node-pulse { animation: node-pulse 5.5s ease-in-out infinite; }
+
+.enter { animation: rise-in 720ms cubic-bezier(0.16, 0.84, 0.24, 1) both; }
+.enter-2 { animation-delay: 90ms; }
+.enter-3 { animation-delay: 180ms; }
+.enter-4 { animation-delay: 280ms; }
+.enter-5 { animation-delay: 380ms; }
+
+/* Gradient hairline edge: a 1px gradient frame, not a heavy border. */
+.edge {
+  padding: 1px;
+  border-radius: 16px;
+  background: linear-gradient(145deg, rgb(76 183 130 / 0.45), rgb(76 183 130 / 0.06) 32%, rgb(255 255 255 / 0.07) 62%, rgb(76 183 130 / 0.3));
+  transition: background 200ms;
+}
+.edge:hover, .edge:focus-within {
+  background: linear-gradient(145deg, rgb(76 183 130 / 0.8), rgb(76 183 130 / 0.16) 34%, rgb(255 255 255 / 0.12) 62%, rgb(76 183 130 / 0.6));
+}
+.edge > * { border-radius: 15px; }
+
+/* Timeline rail for the experience list. */
+.rail { background: linear-gradient(to bottom, rgb(76 183 130 / 0.55), rgb(76 183 130 / 0.08) 60%, transparent); }

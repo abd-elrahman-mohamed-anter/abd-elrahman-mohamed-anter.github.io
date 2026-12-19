@@ -1,16 +1,19 @@
-import { useMemo, useRef } from 'react';
-import { Canvas, useFrame, useThree } from '@react-three/fiber';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { Canvas, useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
 
 // A stylised cluster: a control-plane core, worker nodes and the links between them.
-// It is drawn once, on demand: no render loop, no motion while the visitor reads,
-// no input handling, and nothing to run once the hero scrolls out of view.
+// It turns on its own and stops when the hero is off-screen or the visitor asks for
+// reduced motion, so it never burns a frame nobody is looking at.
 const NODES = 14;
-const INK = '#52525B', LIGHT = '#A1A1AA';
+const ACCENT = '#4CB782';
+const ACCENT_LIGHT = '#8BDDB2';
+const LINK = '#2F6B4F';
 
-function Cluster({ target }) {
+function Cluster() {
   const group = useRef();
-  const { invalidate } = useThree();
+  const shell = useRef();
+  const core = useRef();
 
   const { nodes, edges } = useMemo(() => {
     const nodes = Array.from({ length: NODES }, (_, i) => {
@@ -33,30 +36,66 @@ function Cluster({ target }) {
     return g;
   }, [edges]);
 
-  useFrame(() => {
-    const g = group.current; if (!g) return;
-    const dx = target.current.x - g.rotation.y, dy = target.current.y - g.rotation.x;
-    g.rotation.y += dx * 0.2; g.rotation.x += dy * 0.2;
-    if (Math.abs(dx) + Math.abs(dy) > 0.0005) invalidate();
+  useFrame((state) => {
+    const t = state.clock.elapsedTime;
+    if (group.current) {
+      group.current.rotation.y += 0.0042;
+      group.current.rotation.x = 0.22 + Math.sin(t * 0.35) * 0.06;
+    }
+    if (shell.current) shell.current.rotation.y -= 0.0026;
+    if (core.current) {
+      const s = 1 + Math.sin(t * 1.1) * 0.06;
+      core.current.scale.setScalar(s);
+    }
   });
 
   return (
     <group ref={group} rotation={[0.25, -0.5, 0]}>
-      <mesh><icosahedronGeometry args={[0.85, 1]} /><meshBasicMaterial color={LIGHT} wireframe transparent opacity={0.55} /></mesh>
-      <lineSegments geometry={lineGeo}><lineBasicMaterial color={INK} transparent opacity={0.6} /></lineSegments>
+      {/* control plane */}
+      <mesh ref={core}>
+        <icosahedronGeometry args={[0.85, 1]} />
+        <meshBasicMaterial color={ACCENT_LIGHT} wireframe transparent opacity={0.95} />
+      </mesh>
+      <mesh>
+        <icosahedronGeometry args={[0.55, 0]} />
+        <meshBasicMaterial color={ACCENT} transparent opacity={0.16} />
+      </mesh>
+      {/* outer shell, counter-rotating */}
+      <mesh ref={shell}>
+        <icosahedronGeometry args={[3.4, 1]} />
+        <meshBasicMaterial color={LINK} wireframe transparent opacity={0.22} />
+      </mesh>
+      <lineSegments geometry={lineGeo}><lineBasicMaterial color={LINK} transparent opacity={0.9} /></lineSegments>
       {nodes.map((n, i) => (
-        <mesh key={i} position={n}><boxGeometry args={[0.22, 0.22, 0.22]} /><meshBasicMaterial color={LIGHT} wireframe transparent opacity={0.5} /></mesh>
+        <mesh key={i} position={n}>
+          <boxGeometry args={[0.24, 0.24, 0.24]} />
+          <meshBasicMaterial color={i % 2 === 0 ? ACCENT : ACCENT_LIGHT} wireframe transparent opacity={i % 2 === 0 ? 0.95 : 0.6} />
+        </mesh>
       ))}
     </group>
   );
 }
 
 export default function Scene3D() {
-  const target = useRef({ x: -0.5, y: 0.25 });
+  const host = useRef(null);
+  const [live, setLive] = useState(false);
+
+  useEffect(() => {
+    const el = host.current; if (!el) return;
+    const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let onScreen = false;
+    const sync = () => setLive(onScreen && !calm.matches && !document.hidden);
+    const io = new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; sync(); }, { threshold: 0.05 });
+    io.observe(el);
+    calm.addEventListener('change', sync);
+    document.addEventListener('visibilitychange', sync);
+    return () => { io.disconnect(); calm.removeEventListener('change', sync); document.removeEventListener('visibilitychange', sync); };
+  }, []);
+
   return (
-    <div className="h-full w-full">
-      <Canvas frameloop="demand" camera={{ position: [0, 0, 7.5], fov: 45 }} dpr={[1, 1.5]} gl={{ antialias: true, alpha: true, powerPreference: 'low-power' }} style={{ pointerEvents: 'none' }}>
-        <Cluster target={target} />
+    <div ref={host} className="h-full w-full">
+      <Canvas frameloop={live ? 'always' : 'demand'} camera={{ position: [0, 0, 7.5], fov: 45 }} dpr={[1, 1.5]} gl={{ antialias: true, alpha: true, powerPreference: 'low-power' }} style={{ pointerEvents: 'none' }}>
+        <Cluster />
       </Canvas>
     </div>
   );

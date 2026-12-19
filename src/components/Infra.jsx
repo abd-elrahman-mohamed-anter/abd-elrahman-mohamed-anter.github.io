@@ -1,7 +1,8 @@
 import { Section, Icon } from './ui.jsx';
+import RestoreDrill, { DRILL_INTRO } from './Restore.jsx';
 
-// Open section: plain text on the page background, a breather between two dense
-// sections. The runbook commands sit behind one tap instead of filling the screen.
+// One production section: how an incident is handled, what actually runs, the
+// commands behind one tap, and the restore drill as the closing sub-section.
 
 const STEPS = [
   { title: 'Alert', note: 'A customer reports the instance is down, or a monitor fires.' },
@@ -31,15 +32,15 @@ const RUNBOOK = [
 
 export default function Infra({ id, label }) {
   return (
-    <Section id={id} label={label} kicker="02"
-      intro="What production work looks like day to day: how an incident gets handled, and what I run for 100+ customers.">
+    <Section id={id} label={label} kicker="04"
+      intro="What production work looks like day to day: how an incident gets handled, what I run for 100+ customers, and the drill that proves a backup is real.">
       <div className="grid gap-6 lg:grid-cols-12">
         <div className="reveal lg:col-span-7">
           <h3 className="text-xl font-semibold text-fg">How an incident gets handled</h3>
           <ol className="mt-3 flex flex-col gap-2">
             {STEPS.map((s, i) => (
-              <li key={s.title} className="grid grid-cols-12 gap-2 border-t border-line pt-2">
-                <span className="col-span-2 font-mono text-sm text-muted sm:col-span-1">{String(i + 1).padStart(2, '0')}</span>
+              <li key={s.title} className="grid grid-cols-12 items-baseline gap-2 border-t border-line pt-2">
+                <span className="col-span-2 font-mono text-sm text-accent sm:col-span-1">{String(i + 1).padStart(2, '0')}</span>
                 <p className="col-span-10 max-w-measure text-base text-muted sm:col-span-11"><span className="font-medium text-fg">{s.title}.</span> {s.note}</p>
               </li>
             ))}
@@ -51,7 +52,7 @@ export default function Infra({ id, label }) {
           <dl className="mt-3 flex flex-col">
             {STACK.map(s => (
               <div key={s.name} className="flex flex-wrap items-baseline justify-between gap-x-2 border-t border-line py-1">
-                <dt className="font-mono text-sm text-fg">{s.name}</dt>
+                <dt className="font-mono text-sm text-accent">{s.name}</dt>
                 <dd className="text-sm text-muted">{s.note}</dd>
               </div>
             ))}
@@ -73,6 +74,16 @@ export default function Infra({ id, label }) {
           ))}
         </dl>
       </details>
+
+      {/* The restore drill lives inside this section: same topic, one nav item. */}
+      <div id="restore" className="mt-8 scroll-mt-20 border-t border-line pt-5">
+        <div className="mb-3 flex max-w-measure flex-col gap-1">
+          <p className="eyebrow">Production / restore drill</p>
+          <h3 className="text-2xl font-semibold tracking-tight text-fg">The restore drill</h3>
+          <p className="prose-body mt-1">{DRILL_INTRO}</p>
+        </div>
+        <RestoreDrill />
+      </div>
     </Section>
   );
 }

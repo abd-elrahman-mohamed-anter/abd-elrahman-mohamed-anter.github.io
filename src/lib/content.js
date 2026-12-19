@@ -23,12 +23,11 @@ export const SITE = {
   },
   theme: { style: 'midnight', accent: '#4CB782', font: 'Inter', lang: 'en' },
   sections: [
-    { key: 'bento', label: 'About', nav: 'About', visible: true },
-    { key: 'infra', label: 'In production', nav: 'Production', visible: true },
-    { key: 'restore', label: 'Restore drill', nav: 'Restore drill', visible: true },
-    { key: 'projects', label: 'Selected work', nav: 'Work', visible: true },
-    { key: 'terminal', label: 'Terminal', nav: 'Terminal', visible: true },
+    { key: 'bento', label: 'About me', nav: 'About', visible: true },
     { key: 'experience', label: 'Experience & training', nav: 'Experience', visible: true },
+    { key: 'projects', label: 'Projects', nav: 'Projects', visible: true },
+    { key: 'infra', label: 'What I run in production', nav: 'Production', visible: true },
+    { key: 'terminal', label: 'Terminal', nav: 'Terminal', visible: true },
     { key: 'contact', label: 'Contact', visible: true }
   ],
   // Only numbers that can be defended in an interview.
@@ -44,7 +43,7 @@ export const SITE = {
       from: 'Sep 2026',
       to: 'Present',
       tag: 'Work',
-      note: 'Support production Odoo 17 platforms for 100+ customers on Linux, Docker, PostgreSQL and Nginx. Deploy and migrate customer platforms with module validation, and manage users, roles and access. Take PostgreSQL backups and test the restores. First responder on incidents such as HTTP 502 outages behind the reverse proxy. Migrated host-level Nginx sites to Nginx Proxy Manager in Docker. Write the Bash automation and keep the runbooks current.'
+      note: 'Sole administrator of the production Linux servers behind 100+ customers, running Docker, PostgreSQL, Nginx and Odoo 17. Deploy and migrate customer platforms with module validation, and manage users, roles and access. Take PostgreSQL backups and test the restores. First responder on incidents such as HTTP 502 outages behind the reverse proxy. Migrated host-level Nginx sites to Nginx Proxy Manager in Docker. Write the Bash automation and keep the runbooks current.'
     },
     {
       role: 'DevOps Engineering Program',
@@ -81,9 +80,10 @@ export const SITE = {
   ],
   skills: ['AWS', 'Azure', 'Kubernetes', 'Helm', 'Terraform', 'Docker', 'Linux', 'Argo CD', 'GitLab CI/CD', 'GitHub Actions', 'Azure DevOps', 'Jenkins', 'Ansible', 'Prometheus', 'Grafana', 'PostgreSQL', 'Nginx', 'Nginx Proxy Manager', 'Bash', 'Python', 'Git', 'Odoo 17'],
   certs: [
-    { name: 'AWS Certified Solutions Architect – Associate', state: 'held' }
+    { name: 'AWS Certified Solutions Architect \u2013 Associate', state: 'held' },
+    { name: 'Microsoft AZ-104 (Azure Administrator) \u2013 studied, exam not taken', state: 'studied' }
   ],
-  learning: ['AZ-104', 'Entra ID', 'OpenShift', 'VMware', 'Microsoft 365', 'Odoo functional configuration'],
+  learning: ['Entra ID', 'OpenShift', 'VMware', 'Microsoft 365', 'Odoo functional configuration'],
   contactTitle: 'Let’s work together.'
 };
 

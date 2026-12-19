@@ -4,23 +4,27 @@ import { MORE } from '../lib/content.js';
 
 const tags = s => String(s || '').split(',').map(x => x.trim()).filter(Boolean);
 
-// The whole card is the control: the diagram leads, the case study opens from anywhere on it.
-function Card({ p, i, onOpen }) {
-  const big = p.featured;
+// The whole card is the control: the diagram leads, the case study opens from
+// anywhere on it. The card sits inside a 1px gradient frame (.edge), so the
+// green reads as a hairline edge rather than a heavy border.
+function Card({ p, i, onOpen, featured }) {
   return (
-    <li className={`reveal ${big ? 'md:col-span-2' : ''}`}>
+    <li className="edge h-full transition hover:-translate-y-px">
       <button type="button" onClick={e => onOpen(p, e.currentTarget)} aria-haspopup="dialog"
-        className={`card group flex h-full w-full flex-col overflow-hidden text-start transition hover:-translate-y-px hover:border-muted ${big ? 'md:flex-row' : ''}`}>
-        <span className={`block shrink-0 border-b border-line bg-ink-950 ${big ? 'md:w-1/2 md:border-b-0 md:border-e' : ''}`}>
+        className={`card group flex h-full w-full flex-col overflow-hidden text-start ${featured ? 'md:flex-row' : ''}`}>
+        <span className={`block shrink-0 border-b border-line bg-ink-950 ${featured ? 'md:flex md:w-1/2 md:items-center md:border-b-0 md:border-e' : ''}`}>
           <img src={asset(p.image)} width="1600" height="800" loading="lazy" decoding="async" alt=""
             className="block h-auto w-full" />
         </span>
-        <span className={`flex flex-1 flex-col gap-2 p-3 ${big ? 'md:justify-center md:p-5' : ''}`}>
-          <span className="eyebrow">Case study {String(i + 1).padStart(2, '0')}</span>
-          <span className={`block font-semibold tracking-tight text-fg ${big ? 'text-3xl' : 'text-2xl'}`}>{p.title}</span>
+        <span className={`flex flex-1 flex-col gap-2 p-3 ${featured ? 'md:justify-center md:p-5' : ''}`}>
+          <span className="eyebrow flex items-center gap-1">
+            <span className="h-1 w-1 rounded-full bg-accent" aria-hidden="true" />
+            Case study {String(i + 1).padStart(2, '0')}
+          </span>
+          <span className={`block font-semibold tracking-tight text-fg ${featured ? 'text-3xl' : 'text-2xl'}`}>{p.title}</span>
           <span className="block max-w-measure text-base text-muted">{p.desc}</span>
-          <span className="flex flex-wrap gap-1">{tags(p.tags).slice(0, 5).map(x => <span key={x} className="chip">{x}</span>)}</span>
-          <span className="mt-auto inline-flex items-center gap-1 pt-1 text-sm font-medium text-fg underline decoration-line underline-offset-4 group-hover:decoration-fg">
+          <span className="flex flex-wrap gap-1">{tags(p.tags).slice(0, featured ? 5 : 4).map(x => <span key={x} className="chip">{x}</span>)}</span>
+          <span className="mt-auto inline-flex items-center gap-1 pt-1 text-sm font-medium text-accent underline decoration-line underline-offset-4 group-hover:decoration-accent">
             Read the case study<Icon name="right" className="transition group-hover:translate-x-1" />
           </span>
         </span>
@@ -58,7 +62,7 @@ function Modal({ p, onClose }) {
         <dl className="grid gap-2 lg:grid-cols-3">
           {[['Challenge', p.problem], ['Approach', p.approach], ['Result', p.result]].map(([k, v]) => (
             <div key={k} className={`card p-3 ${k === 'Result' ? 'border-accent' : ''}`}>
-              <dt className="eyebrow">{k}</dt>
+              <dt className={`eyebrow ${k === 'Result' ? 'text-accent' : ''}`}>{k}</dt>
               <dd className="mt-1 text-base text-fg">{v}</dd>
             </div>
           ))}
@@ -74,33 +78,47 @@ export default function Projects({ id, label, projects }) {
   const opener = useRef(null);
   const show = (p, el) => { opener.current = el; setOpen(p); };
   const hide = () => { setOpen(null); opener.current?.focus(); };
+  const featured = projects.find(p => p.featured) || projects[0];
+  const rest = projects.filter(p => p !== featured);
+
   return (
-    <Section id={id} label={label} kicker="04" intro="Five projects written up in full. Open any card for the problem, the approach and what went wrong.">
-      <ul className="grid gap-2 md:grid-cols-2">
-        {projects.map((p, i) => <Card key={p.id} p={p} i={i} onOpen={show} />)}
+    <Section id={id} label={label} kicker="03" intro="Five projects written up in full. Open any card for the problem, the approach and what went wrong.">
+      {/* The featured project runs the full width of the page. */}
+      <ul className="grid">
+        <Card p={featured} i={0} onOpen={show} featured />
       </ul>
 
-      <div className="mt-8">
-        <h3 className="text-xl font-semibold text-fg">More on GitHub</h3>
-        <div className="mt-3 grid gap-4 md:grid-cols-2">
-          {MORE.map(g => (
-            <div key={g.group} className="reveal">
-              <h4 className="eyebrow">{g.group}</h4>
-              <ul className="mt-1 flex flex-col">
-                {g.items.map(x => (
-                  <li key={x.name} className="border-t border-line">
-                    <a href={x.link} target="_blank" rel="noopener" className="group flex min-h-tap flex-wrap items-baseline justify-between gap-x-2 rounded py-1">
-                      <span className="font-mono text-sm text-fg underline decoration-line underline-offset-4 group-hover:decoration-fg">{x.name}</span>
-                      <span className="text-xs text-muted">{x.tech}</span>
-                      <span className="w-full text-sm text-muted">{x.desc}</span>
-                    </a>
-                  </li>
-                ))}
-              </ul>
+      {/* The four remaining case studies on the left, the smaller repos beside them. */}
+      <div className="mt-2 grid gap-2 lg:grid-cols-12">
+        <ul className="grid gap-2 sm:grid-cols-2 lg:col-span-8">
+          {rest.map((p, i) => <Card key={p.id} p={p} i={i + 1} onOpen={show} />)}
+        </ul>
+
+        <aside className="lg:col-span-4">
+          <div className="card h-full p-3">
+            <h3 className="text-xl font-semibold text-fg">More on GitHub</h3>
+            <p className="mt-1 text-sm text-muted">Smaller repositories, grouped by what they practise.</p>
+            <div className="mt-2 flex flex-col gap-3">
+              {MORE.map(g => (
+                <div key={g.group}>
+                  <h4 className="eyebrow">{g.group}</h4>
+                  <ul className="mt-1 flex flex-col">
+                    {g.items.map(x => (
+                      <li key={x.name} className="border-t border-line">
+                        <a href={x.link} target="_blank" rel="noopener" className="group flex min-h-tap flex-wrap items-baseline justify-between gap-x-2 rounded py-1">
+                          <span className="font-mono text-sm text-fg underline decoration-line underline-offset-4 group-hover:decoration-accent">{x.name}</span>
+                          <span className="text-xs text-muted">{x.tech}</span>
+                          <span className="w-full text-sm text-muted">{x.desc}</span>
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
             </div>
-          ))}
-        </div>
-        <a href="https://github.com/abd-elrahman-mohamed-anter?tab=repositories" target="_blank" rel="noopener" className="btn-ghost mt-4">All repositories<Icon name="arrow" /></a>
+            <a href="https://github.com/abd-elrahman-mohamed-anter?tab=repositories" target="_blank" rel="noopener" className="btn-ghost mt-3 w-full">All repositories<Icon name="arrow" /></a>
+          </div>
+        </aside>
       </div>
       {open && <Modal p={open} onClose={hide} />}
     </Section>

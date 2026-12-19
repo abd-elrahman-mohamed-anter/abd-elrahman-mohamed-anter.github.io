@@ -42,7 +42,12 @@ export default function Bento({ id, label, site }) {
             <h3 className="eyebrow">Certifications</h3>
             <ul className="flex flex-col gap-1">
               {site.certs.map(c => (
-                <li key={c.name} className="flex items-center gap-1 text-base text-fg"><Icon name="check" />{c.name}</li>
+                <li key={c.name} className="flex items-start gap-1 text-base text-fg">
+                  {c.state === 'held'
+                    ? <Icon name="check" className="mt-1" />
+                    : <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-muted" />}
+                  <span>{c.name}</span>
+                </li>
               ))}
             </ul>
           </div>
@@ -58,7 +63,7 @@ export default function Bento({ id, label, site }) {
         <article className="card reveal flex flex-col gap-2 p-3 md:col-span-2">
           <h3 className="eyebrow">Currently learning</h3>
           <ul className="flex flex-col gap-1">
-            {site.learning.map(x => <li key={x} className="flex items-center gap-1 text-sm text-fg"><Icon name="book" className="text-muted" />{x}</li>)}
+            {site.learning.map(x => <li key={x} className="flex items-center gap-2 text-sm text-fg"><span className="h-1 w-1 shrink-0 rounded-full bg-accent" />{x}</li>)}
           </ul>
         </article>
       </div>

@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import { Section, Icon } from './ui.jsx';
+import { Icon } from './ui.jsx';
 
 // The signature section: the restore drill, as he actually runs it. A proper tab
 // set (arrow keys, Home, End), a progress rail, copyable commands and the pass
@@ -57,6 +57,8 @@ const STEPS = [
   }
 ];
 
+export const DRILL_INTRO = 'A backup only counts once it has been restored. This is the drill I run, step by step, with the check that decides whether each step passed.';
+
 const pad = n => String(n).padStart(2, '0');
 
 function CopyButton({ text }) {
@@ -71,7 +73,7 @@ function CopyButton({ text }) {
   );
 }
 
-export default function Restore({ id, label }) {
+export default function RestoreDrill() {
   const [active, setActive] = useState(0);
   const tabs = useRef([]);
   const go = i => { const n = (i + STEPS.length) % STEPS.length; setActive(n); tabs.current[n]?.focus(); };
@@ -83,9 +85,8 @@ export default function Restore({ id, label }) {
   const script = step.cmds.join('\n');
 
   return (
-    <Section id={id} label={label} kicker="03" band
-      intro="A backup only counts once it has been restored. This is the drill I run, step by step, with the check that decides whether each step passed.">
-      <div className="reveal card overflow-hidden bg-ink-950">
+    <div className="edge overflow-hidden">
+      <div className="card overflow-hidden bg-ink-950">
         {/* Progress rail: one fill, driven by the selected step. */}
         <div className="h-px bg-line" aria-hidden="true">
           <div className="h-px origin-left bg-accent transition-transform" style={{ transform: `scaleX(${(active + 1) / STEPS.length})` }} />
@@ -138,6 +139,6 @@ export default function Restore({ id, label }) {
           </div>
         </div>
       </div>
-    </Section>
+    </div>
   );
 }

@@ -4,13 +4,12 @@ import Nav from './components/Nav.jsx';
 import Hero from './components/Hero.jsx';
 import Bento from './components/Bento.jsx';
 import Infra from './components/Infra.jsx';
-import Restore from './components/Restore.jsx';
 import Projects from './components/Projects.jsx';
 import Terminal from './components/Terminal.jsx';
 import Experience from './components/Experience.jsx';
 import Contact from './components/Contact.jsx';
 
-const BLOCKS = { bento: Bento, infra: Infra, restore: Restore, projects: Projects, terminal: Terminal, experience: Experience, contact: Contact };
+const BLOCKS = { bento: Bento, infra: Infra, projects: Projects, terminal: Terminal, experience: Experience, contact: Contact };
 
 // Reveal enhancement. Only elements that start below the fold are watched, and
 // they stay visible the whole time: entering the viewport adds a 200ms rise.

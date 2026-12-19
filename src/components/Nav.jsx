@@ -18,17 +18,17 @@ export default function Nav({ site, sections }) {
           <span className="hidden text-sm font-medium text-fg lg:inline">{site.profile.name}</span>
           <span className="sr-only lg:hidden">{site.profile.name}, back to top</span>
         </a>
-        <ul className="hidden items-center md:flex">
+        <ul className="flex min-w-0 items-center gap-1 overflow-x-auto">
           {links.map(s => (
-            <li key={s.key}>
+            <li key={s.key} className={s.key === 'terminal' ? 'hidden md:block' : ''}>
               <a href={`#${s.key}`} aria-current={active === s.key ? 'true' : undefined}
-                className={`flex min-h-tap items-center rounded px-1 text-sm underline-offset-8 transition hover:text-fg hover:underline ${active === s.key ? 'text-fg underline decoration-accent decoration-2' : 'text-muted'}`}>
+                className={`flex min-h-tap items-center rounded px-1 text-xs sm:text-sm underline-offset-8 transition hover:text-fg hover:underline ${active === s.key ? 'text-fg underline decoration-accent decoration-2' : 'text-muted'}`}>
                 {s.nav || s.label}
               </a>
             </li>
           ))}
         </ul>
-        <a href="#contact" className="btn-ghost">Contact</a>
+        <a href="#contact" className="btn-ghost hidden sm:inline-flex">Contact</a>
       </nav>
     </header>
   );
