@@ -14,10 +14,10 @@ const STEPS = [
 ];
 
 const STACK = [
-  { name: 'Linux', note: 'Ubuntu and CentOS hosts' },
+  { name: 'Linux', note: 'RHEL and Ubuntu hosts' },
   { name: 'Docker', note: 'application containers' },
   { name: 'PostgreSQL', note: 'customer databases, tested restores' },
-  { name: 'Nginx', note: 'reverse proxy in front of every instance' },
+  { name: 'Nginx', note: 'reverse proxy, Nginx and Nginx Proxy Manager' },
   { name: 'Odoo 17', note: 'customer platforms I deploy and migrate' },
   { name: 'Bash', note: 'automation and runbooks' }
 ];

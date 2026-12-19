@@ -47,7 +47,7 @@ export default function App() {
         </main>
         <footer className="container-x flex flex-wrap items-center justify-between gap-4 border-t border-white/5 py-10 text-sm text-zinc-500">
           <span>© {new Date().getFullYear()} {site.profile.name}</span>
-          <span className="font-mono text-xs">React · Three.js · deployed by GitHub Actions</span>
+          <a className="font-mono text-xs hover:text-white" href="https://github.com/abd-elrahman-mohamed-anter/abd-elrahman-mohamed-anter.github.io" target="_blank" rel="noopener">source on GitHub</a>
         </footer>
       </MotionConfig>
     </I18n.Provider>

@@ -18,14 +18,16 @@ const STEPS = [
     cmds: [
       'docker run -d --name restore-check \\',
       '  -e POSTGRES_PASSWORD=<temp> -p 5544:5432 postgres:<prod-major>',
-      'pg_restore -h 127.0.0.1 -p 5544 -d <scratch_db> /backups/<customer_db>.dump'
+      'createdb -h 127.0.0.1 -p 5544 -U postgres <scratch_db>',
+      'pg_restore -h 127.0.0.1 -p 5544 -U postgres -d <scratch_db> \\',
+      '  /backups/<customer_db>.dump'
     ],
     check: 'pg_restore finishes without errors, and the scratch database exists with its schema.'
   },
   {
     title: 'Check the data',
     note: 'Row counts on the tables that matter, read next to the source database. A restore that is missing half its rows still finishes cleanly, so the counts are the actual test.',
-    cmds: ['psql -h 127.0.0.1 -p 5544 -d <scratch_db> -c \\',
+    cmds: ['psql -h 127.0.0.1 -p 5544 -U postgres -d <scratch_db> -c \\',
       '  "select relname, n_live_tup from pg_stat_user_tables \\',
       '   order by n_live_tup desc limit 10;"'],
     check: 'The counts line up with the source, allowing for what changed since the dump was taken.'
@@ -33,16 +35,18 @@ const STEPS = [
   {
     title: 'Start Odoo against it',
     note: 'The restored database is handed to Odoo itself. If a module is broken or the schema is short, it fails here rather than in a customer’s browser.',
-    cmds: ['odoo -d <scratch_db> --stop-after-init',
-      'psql -h 127.0.0.1 -p 5544 -d <scratch_db> -c \\',
+    cmds: ['odoo -d <scratch_db> --db_host=127.0.0.1 --db_port=5544 \\',
+      '  --db_user=postgres --db_password=<temp> --stop-after-init',
+      'psql -h 127.0.0.1 -p 5544 -U postgres -d <scratch_db> -c \\',
       '  "select name, state from ir_module_module where state = \'installed\';"'],
     check: 'Every module that was installed is still installed, and the log has no traceback.'
   },
   {
     title: 'Match the filestore, then record it',
-    note: 'Attachments live on disk, not in the dump, so the filestore has to be restored alongside the database and match it. The result goes into the runbook, so the next person knows this backup is good before they need it.',
-    cmds: ['du -sh /var/lib/odoo/filestore/<customer_db>',
-      'rsync -a /backups/filestore/<customer_db>/ /var/lib/odoo/filestore/<customer_db>/'],
+    note: 'Attachments live on disk, not in the dump, so the filestore has to be restored alongside the database and match it. Odoo names the folder after the database, so it goes under the scratch database’s name, never over the live one. The result goes into the runbook, so the next person knows this backup is good before they need it.',
+    cmds: ['du -sh /backups/filestore/<customer_db>',
+      'rsync -a /backups/filestore/<customer_db>/ \\',
+      '  /var/lib/odoo/filestore/<scratch_db>/'],
     check: 'An attachment opens in the restored instance, and the runbook carries the date and the result.'
   }
 ];

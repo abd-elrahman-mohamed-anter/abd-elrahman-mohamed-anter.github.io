@@ -19,6 +19,7 @@ npm run preview  # serve the built dist
 
 - `SITE.profile` — name, title, headline, bio, location, contact links
 - `SITE.stats` — the four numbers in the About grid. Keep them defensible.
+- `SITE.profile.cv` — path of the CV PDF in `public/`
 - `SITE.experience` — work, training and education entries (`tag` is optional: Training, Education)
 - `SITE.skills`, `SITE.certs`, `SITE.learning`
 - `PROJECTS` — one object per case study: `title`, `tags`, `desc`, `problem`, `approach`, `result`, `link`
