@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://abd-elrahman-mohamed-anter.github.io/</loc></url>
+  <url><loc>https://abd-elrahman-mohamed-anter.github.io/projects/</loc></url>
+  <url><loc>https://abd-elrahman-mohamed-anter.github.io/projects/vulnerability-scanning-on-eks/</loc></url>
+  <url><loc>https://abd-elrahman-mohamed-anter.github.io/projects/gitops-azure-devops-to-aks/</loc></url>
+  <url><loc>https://abd-elrahman-mohamed-anter.github.io/projects/eks-terraform-argocd-prometheus/</loc></url>
+  <url><loc>https://abd-elrahman-mohamed-anter.github.io/projects/kubernetes-mysql-grafana/</loc></url>
+  <url><loc>https://abd-elrahman-mohamed-anter.github.io/projects/terraform-modules-gitlab-ci/</loc></url>
+  <url><loc>https://abd-elrahman-mohamed-anter.github.io/projects/jenkins-sonarqube-pipeline/</loc></url>
+</urlset>
