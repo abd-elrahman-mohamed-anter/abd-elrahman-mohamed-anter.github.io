@@ -12,10 +12,10 @@
    * Facts shown in the colophon. Measured on this build, not guessed.
    * ------------------------------------------------------------------ */
   var FACTS = {
-    lighthouse: '90 · 100 · 100 · 100',
-    lcp: '2.9 s',
+    lighthouse: '98 · 100 · 100 · 100',
+    lcp: '1.7 s',
     cls: '0',
-    js: '293 kB',
+    js: '298 kB',
     repos: '33',
     lastPush: { en: '28 Dec 2026', ar: '28 ديسمبر 2026' },
     updated: { en: '2 Jan 2027', ar: '2 يناير 2027' }

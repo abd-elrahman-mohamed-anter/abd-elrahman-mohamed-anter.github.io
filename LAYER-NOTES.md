@@ -1,63 +1,83 @@
-# Layer on top of the merged bundle: command palette + site-facts colophon
-
-Base: the pending merged bundle (portfolio-merged.zip, on repo HEAD 48e4665).
-Adds: assets/site-layer.css, assets/site-layer.js, and three tags plus a
-prerendered colophon block in each of the nine pages.
+# Round 2 on top of the merged bundle + palette/colophon layer
 
 Copy `site/` over the repo root and push. Nothing else to run.
 
-## What it adds
+## 1. Performance: the particles no longer run on a phone
+assets/starfield.js now returns early below 640px (it sets data-stars="off" on
+the hero and never creates a canvas). The canvas was the largest element on the
+hero, so it was the Largest Contentful Paint candidate and it only appeared
+after hydration.
 
-1. **Command palette.** Ctrl/Cmd+K, or "/" outside a text field, or the
-   button in the header, or the "search" link in the colophon. It indexes the
-   page sections, the six case studies, the GitHub repositories and the
-   contact routes from the page at runtime, and offers copy-email, switch
-   language, jump to the terminal and back-to-top. Arrow keys, Enter, Esc,
-   ARIA combobox + listbox, RTL aware, and its own strings switch with the
-   site's language toggle.
-2. **Colophon** under the footer: Lighthouse mobile scores, LCP, CLS, JS
-   shipped, public repo count, last push, last updated, and the search
-   shortcut. Prerendered in each page's HTML so it costs no layout shift; the
-   script only rewrites it when the language actually changes.
+    before this change: performance 90, LCP 2.9 s   (mobile, Lighthouse)
+    after:              performance 98-99, LCP 1.7 s
+    desktop unchanged:  the particles still run at 640px and up
 
-## Conflicts with the merged bundle, and how each was resolved
+## 2. Content: real numbers from the repositories
+assets/case-facts.js adds a "By the numbers" strip to each of the six case
+studies. Every figure was counted from the repository itself on 2 Jan 2027
+(file tree and file contents, not estimates):
 
-1. **Accessible names.** The merged bundle already fixed both WCAG 2.5.3
-   violations properly ("Switch to Arabic: العربية", and the WhatsApp link
-   with its aria-label removed so the visible text is the name). My earlier
-   fixes for those were dropped; nothing of mine was needed. Verified: axe
-   0 violations with label-content-name-mismatch enabled, EN and AR.
-2. **Mobile language toggle.** The merged stylesheet fixes the nav, so the
-   header toggle is now fully on screen at 320 and 390 (227-296 and 297-366).
-   My stopgap colophon toggle was deleted rather than shipped twice.
-3. **Bundle set.** The merged bundle deleted six unreferenced build artifacts,
-   so only assets/index-CjrQ24Ru.js needed any change; the layer touches no
-   bundle at all this time.
-4. **DOM timing.** starfield.js and extras.js already wait for hydration.
-   site-layer.js follows the same rule: the colophon is in the HTML, and the
-   header button is only inserted after the load event, then re-inserted if
-   React re-renders the header on a language switch.
-5. **New axe violation found on the combined build.** The mobile nav fix makes
-   the link list scrollable, and at 320/390 that produced
-   scrollable-region-focusable on 5-6 nodes (the nav list, the architecture
-   diagrams, the terminal log). site-layer.js now gives any scrollable region
-   a tabindex so it is reachable by keyboard. axe is back to 0.
+    petclinic-devsecops-openshift   2 workflows, 84 pipeline steps,
+                                    18 manifests, 22 Kubernetes objects
+    vulnerability-scanning-on-eks   28 Terraform resources in 5 files,
+                                    11 services across 2 Compose stacks,
+                                    9 Kubernetes objects
+    gitops-azure-devops-to-aks      3 pipeline definitions, 5 Dockerfiles,
+                                    17 services across 3 Compose files,
+                                    9 Kubernetes objects
+    eks-terraform-argocd-prometheus 16 Terraform resources, 29 manifests,
+                                    82 Kubernetes objects, 5 Prometheus jobs
+    kubernetes-mysql-grafana        6 manifests, 17 Kubernetes objects,
+                                    3 Prometheus scrape jobs, 1 StatefulSet
+                                    with a volume claim template
+    jenkins-sonarqube-pipeline      5 Jenkinsfile stages, 19 pipeline steps,
+                                    3 Dockerfiles, 6 Compose services
 
-## Verified on the combined build
+No durations, percentages or improvements were added. Those have to come from
+him, because a repository cannot show them.
 
-    320 / 390 / 768 / 1440, English and Arabic
-      language toggle: fully on screen at every width
-      hero headline: no clipping (scrollWidth == clientWidth)
-      horizontal page scroll: none
-      particle canvas: present and animating at every width
-      palette: opens, 29 entries, correct language
-      colophon: renders in both languages, numbers match this build
-      axe (WCAG 2.0/2.1 A+AA): 0 violations
-      console: 0 exceptions, 0 errors
+## 3. Design pass
+assets/design-pass.css, overrides only:
+- type: tighter tracking on the hero and section headings, wider tracking on
+  the eyebrows, tabular figures, a green selection colour
+- rhythm: case study cards get 20/22px padding instead of 12px, consistent
+  vertical gaps, a slightly stronger edge and a soft top gradient on the
+  result card
+- interaction: a hover lift on cards (pointer devices only), a deliberate
+  two-pixel focus ring on every control, growing nav underlines
+- motion: smooth scrolling, all of it disabled under prefers-reduced-motion
 
-    Lighthouse, mobile emulation, local server (three runs, 90/90/89):
-      performance 90, accessibility 100, best practices 100, SEO 100
-      LCP 2.9 s, CLS 0, TBT 80-90 ms, 479 KiB total
-    The pre-merge build measured 99 / 1.7 s on the same harness. The particle
-    canvas is the main new element on the critical path; if the 90 matters,
-    that is the thing to re-test.
+## 4. Two optional palettes, for him to choose
+- assets/palette-slate-cyan.css    slate and cyan
+- assets/palette-warm-graphite.css warm graphite and amber
+Link one after design-pass.css to switch; delete the link to go back. The
+default green stays as shipped. All three keep body text at 8:1 or better and
+the accent at 7:1 or better on the dark background.
+
+## 5. Fix carried in from the audit
+The subpages still carried the old language-button label ("Switch to Arabic"),
+which the merged bundle had fixed on index.html only. That was one serious
+WCAG 2.5.3 violation on every case study page. Fixed in all eight subpages.
+
+## Verified
+320 / 390 / 768 / 1440, English and Arabic: toggle on screen, headline not
+clipped, no horizontal scroll, palette opens, colophon correct in both
+languages, axe 0, no console errors. Particles: absent below 640px, present and
+animating at 768 and 1440.
+
+Lighthouse mobile on the homepage, three runs: 99, 98, 99. LCP 1.7 s, CLS 0,
+TBT 80-110 ms, 483 KiB total, 298 kB JS. Accessibility, best practices and SEO
+100 in every run. Case study pages: axe 0 in both languages.
+
+## 6. Palette fix (after review)
+The two palettes originally recoloured only the utility classes, so the hero
+headline kept its hard-coded green gradient, and so did the timeline rail, the
+card edge gradient and the Credly verify link. Both palettes now override
+.hero-accent-text, .hero-glow, .hero-glow-soft, .hero-grid, .rail, .edge,
+.cert-verify, every accent border and text variant, the caret and the selection
+colour. starfield.js reads --p-accent so the coloured particles follow the
+palette too.
+
+Checked by walking every element's computed styles: with either palette linked,
+no element still computes to the shipped green (0 matches, from 205 with the
+default palette), and axe stays at 0 for all three.

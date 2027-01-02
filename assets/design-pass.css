@@ -1,0 +1,153 @@
+/* Design pass.
+   Overrides only: spacing rhythm, type polish, focus and hover states.
+   No layout rework, no new fonts, no colour changes that affect contrast.
+   Everything respects prefers-reduced-motion. Loaded after the main stylesheet. */
+
+/* ---------- type ---------- */
+:root {
+  --dp-ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+#hero-title {
+  letter-spacing: -0.022em;
+  line-height: 1.04;
+  text-wrap: balance;
+}
+
+main h2 {
+  letter-spacing: -0.018em;
+}
+
+.eyebrow {
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-feature-settings: "tnum" 1;
+}
+
+/* numbers in the colophon, the case-study figures and the stat row should not
+   jitter between frames */
+.font-mono,
+.sl-colophon,
+#cf-block .font-mono {
+  font-variant-numeric: tabular-nums;
+}
+
+::selection {
+  background: rgba(76, 183, 131, 0.28);
+  color: #fff;
+}
+
+/* ---------- rhythm: case study pages ---------- */
+main section.card {
+  padding: 1.25rem 1.35rem;
+  border-radius: 18px;
+}
+main section.card > .eyebrow {
+  margin-bottom: 0.35rem;
+}
+main section.card + section.card {
+  margin-top: 0.75rem;
+}
+main section.card p + p {
+  margin-top: 0.75rem;
+}
+@media (max-width: 639px) {
+  main section.card {
+    padding: 1rem 1rem 1.1rem;
+    border-radius: 16px;
+  }
+}
+
+/* the result card carries the weight of the story: give it a slightly stronger
+   edge and a touch more room */
+main section.card.border-accent {
+  border-color: rgba(76, 183, 131, 0.45);
+  background-image: linear-gradient(180deg, rgba(76, 183, 131, 0.06), transparent 42%);
+}
+
+/* ---------- interaction ---------- */
+a,
+button {
+  transition: color 0.15s var(--dp-ease), border-color 0.15s var(--dp-ease),
+    background-color 0.15s var(--dp-ease), text-decoration-color 0.15s var(--dp-ease),
+    transform 0.15s var(--dp-ease), box-shadow 0.15s var(--dp-ease);
+}
+
+/* a visible, deliberate focus ring everywhere */
+:where(a, button, input, textarea, select, [tabindex]):focus-visible {
+  outline: 2px solid var(--sl-accent, #4cb783);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* cards lift a hair on hover, nothing more */
+@media (hover: hover) and (pointer: fine) {
+  main section.card:hover {
+    border-color: rgba(255, 255, 255, 0.18);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    transform: translateY(-1px);
+  }
+  main section.card.border-accent:hover {
+    border-color: rgba(76, 183, 131, 0.65);
+  }
+  a.chip:hover,
+  li.chip:hover {
+    border-color: rgba(76, 183, 131, 0.5);
+    color: #fff;
+  }
+}
+
+/* the nav links get an underline that grows from the baseline */
+header nav ul a {
+  text-underline-offset: 6px;
+  text-decoration-thickness: 1px;
+}
+
+/* ---------- the figures strip ---------- */
+#cf-block ul {
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding-top: 0.75rem;
+}
+#cf-block li > span:first-child {
+  font-size: 1.45rem;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  a,
+  button,
+  main section.card:hover {
+    transition: none;
+    transform: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* the figures strip does not depend on utility classes being present in the
+   built stylesheet: set its grid here */
+#cf-block ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem 1rem;
+  margin-top: 0.6rem;
+}
+@media (min-width: 640px) {
+  #cf-block ul {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+#cf-block li {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}

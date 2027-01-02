@@ -1,0 +1,97 @@
+/* Optional palette: slate and cyan.
+   Link this after design-pass.css. It recolours only: layout, type and
+   contrast stay where they are (body text 8:1 or better, accent on the dark
+   base 7:1 or better). Delete the link to go back to the shipped green. */
+:root {
+  --p-bg: #05080d;
+  --p-surface: #0a1118;
+  --p-line: rgba(150, 200, 220, 0.14);
+  --p-fg: #f2f6f9;
+  --p-muted: #a7b8c6;
+  --p-accent: #43bccb;
+  --p-accent-rgb: 67 188 203;
+  --p-accent-light: #9fe3ea;
+  --p-accent-dark: #2c93a2;
+  --p-accent-ink: #03181c;
+  --p-glow: rgba(67, 188, 203, 0.16);
+  --p-grid: rgba(160, 205, 220, 0.05);
+  --sl-accent: #43bccb;
+}
+
+/* surfaces */
+body, .bg-ink-950 { background-color: var(--p-bg); }
+header, .bg-ink-900 { background-color: var(--p-surface); }
+.card { background-color: var(--p-surface); border-color: var(--p-line); }
+.border-line { border-color: var(--p-line); }
+.text-fg { color: var(--p-fg); }
+.text-muted { color: var(--p-muted); }
+
+/* the accent, in every place the build uses it */
+.text-accent,
+.group-hover\:text-accent:hover { color: var(--p-accent); }
+.text-accent\/80 { color: rgb(var(--p-accent-rgb) / 0.8); }
+.bg-accent { background-color: var(--p-accent); }
+.bg-accent\/10 { background-color: rgb(var(--p-accent-rgb) / 0.1); }
+.border-accent { border-color: var(--p-accent); }
+.border-accent\/50 { border-color: rgb(var(--p-accent-rgb) / 0.5); }
+.border-accent\/60,
+.hover\:border-accent\/60:hover,
+.focus\:border-accent\/60:focus { border-color: rgb(var(--p-accent-rgb) / 0.6); }
+.caret-accent { caret-color: var(--p-accent); }
+.decoration-accent,
+.group-hover\:decoration-accent:hover,
+.hover\:decoration-accent:hover { text-decoration-color: var(--p-accent); }
+.ring-accent\/60 { --tw-ring-color: rgb(var(--p-accent-rgb) / 0.6); }
+.btn-primary { background-color: var(--p-accent); color: var(--p-accent-ink); }
+.btn-primary:hover { filter: brightness(1.08); }
+.btn-ghost { border-color: var(--p-line); color: var(--p-fg); }
+.chip { border-color: var(--p-line); color: var(--p-muted); }
+.link { text-decoration-color: var(--p-line); }
+
+/* the hero: headline gradient and both glows are hard-coded in the build */
+.hero-accent-text {
+  background-image: linear-gradient(94deg, var(--p-accent-light), var(--p-accent) 52%, var(--p-accent-dark));
+}
+.hero-glow { background: radial-gradient(closest-side, var(--p-glow), transparent 78%); }
+.hero-glow-soft { background: radial-gradient(closest-side, rgb(var(--p-accent-rgb) / 0.1), transparent 76%); }
+.hero-grid {
+  background-image:
+    linear-gradient(to right, var(--p-grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--p-grid) 1px, transparent 1px);
+}
+
+/* the layer's own bits */
+.sl-colophon__v { color: var(--p-fg); }
+.sl-colophon__k { color: var(--p-muted); }
+.sl-colophon__btn:hover, .sl-trigger:hover { color: var(--p-fg); }
+::selection { background: rgb(var(--p-accent-rgb) / 0.28); color: #fff; }
+main section.card.border-accent {
+  border-color: rgb(var(--p-accent-rgb) / 0.45);
+  background-image: linear-gradient(180deg, rgb(var(--p-accent-rgb) / 0.06), transparent 42%);
+}
+main section.card.border-accent:hover { border-color: rgb(var(--p-accent-rgb) / 0.65); }
+
+/* the last hard-coded greens in the build and in extras.css */
+.rail { background: linear-gradient(to bottom, rgb(var(--p-accent-rgb) / 0.55), #94a3b847 22%, #94a3b847); }
+.edge { background: linear-gradient(145deg, rgb(var(--p-accent-rgb) / 0.45), rgb(var(--p-accent-rgb) / 0.06) 32%, #ffffff12 62%, rgb(var(--p-accent-rgb) / 0.30)); }
+.edge:hover, .edge:focus-within { background: linear-gradient(145deg, rgb(var(--p-accent-rgb) / 0.80), rgb(var(--p-accent-rgb) / 0.16) 34%, #ffffff1f 62%, rgb(var(--p-accent-rgb) / 0.60)); }
+/* extras.css is linked from the body, so it wins on order: override it */
+.cert-verify { color: var(--p-accent) !important; }
+.cert-verify:hover { color: var(--p-accent-light) !important; }
+
+/* palette internals: site-layer.css loads asynchronously, so out-specify it */
+header .sl-trigger:hover {
+  border-color: rgb(var(--p-accent-rgb) / 0.6);
+  background: rgb(var(--p-accent-rgb) / 0.08);
+}
+.sl-overlay .sl-item[aria-selected="true"] {
+  background: rgb(var(--p-accent-rgb) / 0.14);
+  box-shadow: inset 2px 0 0 var(--p-accent);
+}
+[dir="rtl"] .sl-overlay .sl-item[aria-selected="true"] {
+  box-shadow: inset -2px 0 0 var(--p-accent);
+}
+body > .sl-toast { border-color: rgb(var(--p-accent-rgb) / 0.5); }
+.sl-colophon .sl-colophon__dot { background: var(--p-accent); }
+a.chip:hover, li.chip:hover { border-color: rgb(var(--p-accent-rgb) / 0.5); }
+.sl-colophon .sl-colophon__btn:hover { text-decoration-color: var(--p-accent); }
