@@ -13,7 +13,7 @@
    * ------------------------------------------------------------------ */
   var FACTS = {
     lighthouse: '98 · 100 · 100 · 100',
-    lcp: '1.7 s',
+    lcp: '1.7-2.1 s',
     cls: '0',
     js: '298 kB',
     repos: '33',
@@ -80,7 +80,7 @@
       lighthouse: 'Lighthouse mobile',
       lcp: 'LCP',
       cls: 'CLS',
-      js: 'JS shipped',
+      js: 'JS shipped, 95 kB over the wire',
       publicRepos: 'public repos',
       lastPush: 'last push',
       updated: 'updated',
@@ -112,7 +112,7 @@
       lighthouse: 'Lighthouse على الموبايل',
       lcp: 'LCP',
       cls: 'CLS',
-      js: 'حجم JS',
+      js: 'حجم JS، 95 kB مضغوطة',
       publicRepos: 'مستودعًا عامًا',
       lastPush: 'آخر دفع',
       updated: 'آخر تحديث',

@@ -1,0 +1,24 @@
+# Abdelrahman Mohamed Anter
+
+> DevOps and cloud engineer in Egypt, running production Linux infrastructure
+> for 100+ customers: Docker, PostgreSQL, Nginx and Odoo 17, on AWS-certified
+> ground. Open to junior DevOps and cloud roles in Egypt or abroad with visa
+> sponsorship.
+
+## Pages
+
+- [Home](https://abd-elrahman-mohamed-anter.github.io/): profile, experience, stack, the six case studies, and what production work looks like day to day.
+- [All projects](https://abd-elrahman-mohamed-anter.github.io/projects/): the six case studies with a one-line summary each, plus smaller repositories grouped by what they practise.
+- [Spring PetClinic DevSecOps pipeline and OpenShift deployment](https://abd-elrahman-mohamed-anter.github.io/projects/petclinic-devsecops-openshift/): GitHub Actions with Gitleaks, Semgrep, ZAP and a Grype gate, then a manual CD workflow to OpenShift.
+- [Automated web vulnerability scanning platform on AWS](https://abd-elrahman-mohamed-anter.github.io/projects/vulnerability-scanning-on-eks/): the same platform on EC2 with Compose and on EKS with Terraform.
+- [GitOps delivery from Azure DevOps to AKS](https://abd-elrahman-mohamed-anter.github.io/projects/gitops-azure-devops-to-aks/): build, push to ACR, rewrite the manifest, let Argo CD sync.
+- [EKS with Terraform, Argo CD and Prometheus](https://abd-elrahman-mohamed-anter.github.io/projects/eks-terraform-argocd-prometheus/): cluster from one apply, every later change by pushing to Git.
+- [Full stack on Kubernetes with MySQL and dashboards](https://abd-elrahman-mohamed-anter.github.io/projects/kubernetes-mysql-grafana/): StatefulSet with storage, exporter, three Prometheus targets, two Grafana dashboards.
+- [Jenkins pipeline: build, gate, then prove it is up](https://abd-elrahman-mohamed-anter.github.io/projects/jenkins-sonarqube-pipeline/): Maven, SonarQube, Compose, then health checks on all three services.
+
+## Contact
+
+- Email: abdoomohamed4567@gmail.com
+- GitHub: https://github.com/abd-elrahman-mohamed-anter
+- LinkedIn: https://www.linkedin.com/in/abd-elrahman-mohamed-anter
+- CV: https://abd-elrahman-mohamed-anter.github.io/Abdelrahman-Mohamed_CV.pdf
