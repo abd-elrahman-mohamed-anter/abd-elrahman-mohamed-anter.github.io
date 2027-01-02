@@ -1,0 +1,330 @@
+/* Site layer: colophon strip + command palette.
+   Scoped with .sl- prefixes so nothing collides with the built Tailwind CSS. */
+
+:root {
+  --sl-ink-950: #05060a;
+  --sl-ink-900: #0b0d13;
+  --sl-ink-800: #12151d;
+  --sl-fg: #f4f4f5;
+  --sl-muted: #a1a1aa;
+  --sl-line: rgba(255, 255, 255, 0.1);
+  --sl-accent: #4cb783;
+  --sl-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+/* ---------- colophon ---------- */
+.sl-colophon {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 1120px;
+  padding-inline: 24px;
+  padding-bottom: 22px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 14px;
+  font-family: var(--sl-mono);
+  font-size: 11px;
+  line-height: 1.7;
+  color: var(--sl-muted);
+}
+@media (min-width: 640px) {
+  .sl-colophon {
+    padding-inline: 32px;
+  }
+}
+.sl-colophon__group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  min-width: 0;
+}
+.sl-colophon__item {
+  white-space: nowrap;
+}
+.sl-colophon__item + .sl-colophon__item::before {
+  content: "·";
+  margin-inline-end: 10px;
+  color: rgba(255, 255, 255, 0.28);
+}
+.sl-colophon__k {
+  color: rgba(255, 255, 255, 0.66);
+}
+.sl-colophon__v {
+  color: #d6d6da;
+}
+.sl-colophon__dot {
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  border-radius: 999px;
+  background: var(--sl-accent);
+  margin-inline-end: 6px;
+  vertical-align: 1px;
+}
+.sl-colophon__btn {
+  font: inherit;
+  color: var(--sl-muted);
+  background: none;
+  border: 0;
+  padding: 2px 0;
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-color: rgba(255, 255, 255, 0.22);
+  text-underline-offset: 3px;
+}
+.sl-colophon__btn:hover {
+  color: var(--sl-fg);
+  text-decoration-color: var(--sl-accent);
+}
+
+/* ---------- header trigger ---------- */
+.sl-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 0 8px;
+  border-radius: 8px;
+  border: 1px solid var(--sl-line);
+  background: rgba(255, 255, 255, 0.02);
+  color: var(--sl-muted);
+  font-family: var(--sl-mono);
+  font-size: 11px;
+  line-height: 1;
+  cursor: pointer;
+  transition: color 0.15s, border-color 0.15s, background-color 0.15s;
+}
+.sl-trigger:hover {
+  color: var(--sl-fg);
+  border-color: rgba(76, 183, 131, 0.6);
+  background: rgba(76, 183, 131, 0.08);
+}
+.sl-trigger:focus-visible {
+  outline: 2px solid var(--sl-accent);
+  outline-offset: 2px;
+}
+.sl-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+.sl-trigger {
+  position: relative;
+}
+.sl-trigger svg {
+  width: 14px;
+  height: 14px;
+}
+.sl-trigger__keys {
+  display: none;
+}
+@media (min-width: 640px) {
+  .sl-trigger__keys {
+    display: inline;
+  }
+}
+
+/* ---------- palette ---------- */
+.sl-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 10vh 16px 16px;
+  background: rgba(5, 6, 10, 0.72);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+.sl-overlay[hidden] {
+  display: none;
+}
+.sl-panel {
+  width: 100%;
+  max-width: 560px;
+  max-height: 70vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 14px;
+  background: var(--sl-ink-900);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+  color: var(--sl-fg);
+  font-family: Geist, Inter, system-ui, sans-serif;
+}
+.sl-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--sl-line);
+}
+.sl-search svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  color: var(--sl-muted);
+}
+.sl-search input {
+  flex: 1;
+  min-width: 0;
+  background: none;
+  border: 0;
+  outline: none;
+  color: var(--sl-fg);
+  font: inherit;
+  font-size: 15px;
+  padding: 4px 0;
+}
+.sl-search input::placeholder {
+  color: rgba(161, 161, 170, 0.8);
+}
+.sl-esc {
+  font-family: var(--sl-mono);
+  font-size: 10px;
+  color: #b9b9c0;
+  border: 1px solid var(--sl-line);
+  border-radius: 5px;
+  padding: 2px 5px;
+}
+.sl-list {
+  overflow-y: auto;
+  padding: 6px;
+  overscroll-behavior: contain;
+}
+.sl-group {
+  padding: 8px 6px 4px;
+  font-family: var(--sl-mono);
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.78);
+}
+.sl-item {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  color: #d8d8dc;
+  font-size: 14px;
+  line-height: 1.4;
+  scroll-margin: 40px;
+}
+.sl-item__label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.sl-item__sub {
+  margin-inline-start: auto;
+  flex: none;
+  font-family: var(--sl-mono);
+  font-size: 10px;
+  color: rgba(255, 255, 255, 0.72);
+  white-space: nowrap;
+  max-width: 45%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.sl-item[aria-selected="true"] {
+  background: rgba(76, 183, 131, 0.14);
+  color: #fff;
+  box-shadow: inset 2px 0 0 var(--sl-accent);
+}
+[dir="rtl"] .sl-item[aria-selected="true"] {
+  box-shadow: inset -2px 0 0 var(--sl-accent);
+}
+.sl-item[aria-selected="true"] .sl-item__sub {
+  color: rgba(255, 255, 255, 0.82);
+}
+.sl-empty {
+  padding: 18px 12px 22px;
+  text-align: center;
+  color: #b9b9c0;
+  font-size: 13px;
+}
+.sl-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  border-top: 1px solid var(--sl-line);
+  font-family: var(--sl-mono);
+  font-size: 10px;
+  color: rgba(255, 255, 255, 0.72);
+}
+.sl-foot kbd {
+  font: inherit;
+  border: 1px solid var(--sl-line);
+  border-radius: 4px;
+  padding: 1px 4px;
+  color: #cfcfd4;
+}
+.sl-toast {
+  position: fixed;
+  inset-inline: 0;
+  bottom: 24px;
+  margin-inline: auto;
+  width: max-content;
+  max-width: calc(100% - 32px);
+  z-index: 95;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(76, 183, 131, 0.5);
+  background: rgba(11, 13, 19, 0.96);
+  color: var(--sl-fg);
+  font-size: 13px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sl-overlay {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+  .sl-trigger {
+    transition: none;
+  }
+}
+
+/* ---------- small screens ----------
+   The header row is tight on a phone: the language button was being pushed
+   past the right edge. Drop the palette trigger there (the footer link still
+   opens it) and give the nav the few pixels it needs. */
+@media (max-width: 639px) {
+  .sl-trigger {
+    display: none;
+  }
+  .sl-colophon {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+  }
+  .sl-colophon__group {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+  }
+  .sl-colophon__item + .sl-colophon__item::before {
+    content: none;
+    margin: 0;
+  }
+  .sl-colophon__only-wide {
+    display: none;
+  }
+}

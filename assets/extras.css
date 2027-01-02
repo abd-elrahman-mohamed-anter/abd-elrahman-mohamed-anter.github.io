@@ -1,0 +1,105 @@
+/* Additions layered on top of the built bundle: grouped stack + verified credential.
+   Loaded from index.html only; safe to delete along with assets/extras.js. */
+
+ul[data-sk] {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fit, minmax(168px, 1fr));
+  gap: 10px 14px;
+  width: 100%;
+  align-items: start;
+}
+
+.sk-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  list-style: none;
+}
+
+.sk-group-label {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 10.5px;
+  line-height: 1.4;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: rgb(161 161 170);
+}
+
+.sk-group-items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.cert-verify {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11.5px;
+  color: #4CB782;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  white-space: nowrap;
+}
+
+.cert-verify:hover { color: #6fd6a0; }
+
+.cert-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 1px;
+  padding-inline-start: 16px;
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11.5px;
+  line-height: 1.6;
+  color: rgb(161 161 170);
+  list-style: none;
+}
+
+.cert-year {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11.5px;
+  color: rgb(161 161 170);
+  white-space: nowrap;
+}
+
+@media print {
+  ul[data-sk] { display: block !important; }
+}
+
+/* Phones: keep the compact flat chip list. Group labels need width to earn their space. */
+@media (max-width: 639px) {
+  ul[data-sk] {
+    display: flex !important;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  ul[data-sk] .sk-group,
+  ul[data-sk] .sk-group-items {
+    display: contents;
+  }
+  ul[data-sk] .sk-group-label {
+    display: none;
+  }
+}
+
+/* Cloud images were taken out of the hero; if a re-render puts them back, keep them hidden. */
+img.hero-clouds,
+img[src$="hero-clouds.webp"],
+img[src$="hero-cloud-motif.webp"] {
+  display: none !important;
+}
+
+/* Hero starfield: sits in the hero's background layer, never over content. */
+.hero-stars {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
