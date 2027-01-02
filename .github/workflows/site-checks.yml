@@ -1,0 +1,38 @@
+name: site checks
+
+# Runs on every push and pull request. Two jobs:
+#   checks    the static checks in tools/check.mjs: head metadata, share-card
+#             titles that match the page, every local asset and internal link,
+#             anchors, duplicate ids, aria references, JSON-LD, the layer tags,
+#             and the prerendered repo count against the repo list. That last
+#             one is the bug that shipped once: a stale prerender threw React
+#             hydration errors on /projects/.
+#   lighthouse a real Lighthouse run with a budget, so performance, accessibility,
+#             best practices and SEO cannot silently regress.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Static checks
+        run: node tools/check.mjs .
+
+  lighthouse:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Lighthouse with a budget
+        uses: treosh/lighthouse-ci-action@v11
+        with:
+          configPath: ./.lighthouserc.json
+          uploadArtifacts: true
+          temporaryPublicStorage: true

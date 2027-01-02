@@ -69,7 +69,13 @@
   color: var(--sl-muted);
   background: none;
   border: 0;
-  padding: 2px 0;
+  /* 24px minimum touch target, per WCAG 2.2 target size */
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  min-width: 24px;
+  padding: 3px 2px;
+  margin-inline: -2px;
   cursor: pointer;
   text-decoration: underline;
   text-decoration-color: rgba(255, 255, 255, 0.22);
@@ -303,13 +309,27 @@
 }
 
 /* ---------- small screens ----------
-   The header row is tight on a phone: the language button was being pushed
-   past the right edge. Drop the palette trigger there (the footer link still
-   opens it) and give the nav the few pixels it needs. */
-@media (max-width: 639px) {
-  .sl-trigger {
-    display: none;
+   The header row is tight on a phone. The inline section nav was scrolling
+   inside its own box and its last item was cut at 390px, so below 768px the
+   palette button below takes over: it opens the same sections, the case
+   studies, search and the contact actions in one list. */
+@media (max-width: 767px) {
+  header nav > ul {
+    display: none !important;
   }
+  .sl-trigger {
+    width: 40px;
+    min-height: 40px;
+    padding: 0;
+    justify-content: center;
+  }
+  .sl-trigger svg {
+    width: 16px;
+    height: 16px;
+  }
+}
+
+@media (max-width: 639px) {
   .sl-colophon {
     flex-direction: column;
     align-items: flex-start;
@@ -327,4 +347,12 @@
   .sl-colophon__only-wide {
     display: none;
   }
+}
+
+/* ---------- diagrams in RTL ----------
+   Every diagram is drawn left to right. Inside an RTL page the horizontal
+   scroller starts at its right edge, so an Arabic reader lands on the last box
+   of the pipeline instead of the first. Keep the diagram's own direction. */
+[dir="rtl"] .edge > [tabindex] {
+  direction: ltr;
 }

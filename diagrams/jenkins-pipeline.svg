@@ -59,8 +59,8 @@
 <line x1="0" y1="600" x2="1600" y2="600" stroke="#FFFFFF" stroke-opacity="0.016"/>
 <line x1="0" y1="640" x2="1600" y2="640" stroke="#FFFFFF" stroke-opacity="0.016"/>
 <line x1="0" y1="680" x2="1600" y2="680" stroke="#FFFFFF" stroke-opacity="0.016"/>
-<text x="40" y="78" font-family="DejaVu Sans Mono, monospace" font-size="34" fill="#E6EDF5" font-weight="700">Jenkins pipeline: build, gate, then prove it is up</text>
-<text x="40" y="110" font-family="DejaVu Sans Mono, monospace" font-size="18" fill="#8B9BB0">A stack that comes up half-dead fails the build instead of being called deployed</text>
+<text x="40" y="78" font-family="DejaVu Sans Mono, monospace" font-size="34" fill="#E6EDF5" font-weight="700">Jenkins pipeline: build, scan, then prove it is up</text>
+<text x="40" y="110" font-family="DejaVu Sans Mono, monospace" font-size="18" fill="#8B9BB0">A stack that comes up half-dead shows in the build output</text>
 <rect x="40" y="144" width="215" height="150" rx="12" fill="#121B26" stroke="#243244" stroke-width="1.4"/>
 <text x="147.5" y="215.0" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="20.0" fill="#E6EDF5" font-weight="700">commit</text>
 <text x="147.5" y="239.0" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="13.0" fill="#8B9BB0">the repo</text>
@@ -75,7 +75,7 @@
 <line x1="781" y1="219.0" x2="819" y2="219.0" stroke="#4C9BE8" stroke-width="1.6" marker-end="url(#ah)"/>
 <rect x="823" y="144" width="215" height="150" rx="12" fill="#121B26" stroke="#E8A34C" stroke-width="1.4"/>
 <text x="930.5" y="215.0" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="20.0" fill="#E6EDF5" font-weight="700">SonarQube</text>
-<text x="930.5" y="239.0" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="13.0" fill="#8B9BB0">quality gate</text>
+<text x="930.5" y="239.0" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="13.0" fill="#8B9BB0">analysis on every build</text>
 <line x1="1042" y1="219.0" x2="1080" y2="219.0" stroke="#4C9BE8" stroke-width="1.6" marker-end="url(#ah)"/>
 <rect x="1084" y="144" width="215" height="150" rx="12" fill="#121B26" stroke="#243244" stroke-width="1.4"/>
 <text x="1191.5" y="215.0" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="20.0" fill="#E6EDF5" font-weight="700">Docker Compose</text>
@@ -85,7 +85,7 @@
 <text x="1452.5" y="215.0" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="20.0" fill="#E6EDF5" font-weight="700">Health checks</text>
 <text x="1452.5" y="239.0" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="13.0" fill="#8B9BB0">poll until it answers</text>
 <rect x="40" y="320" width="1520" height="150" rx="14" fill="#0F1620" stroke="#243244" stroke-width="1.4"/>
-<text x="70" y="352" font-family="DejaVu Sans Mono, monospace" font-size="17" fill="#E6EDF5" font-weight="700">Health checks · up to 30 rounds, five seconds apart</text>
+<text x="70" y="352" font-family="DejaVu Sans Mono, monospace" font-size="17" fill="#E6EDF5" font-weight="700">Health checks · five seconds apart</text>
 <rect x="70" y="368" width="456" height="82" rx="12" fill="#121B26" stroke="#243244" stroke-width="1.4"/>
 <text x="298.0" y="405.0" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="20.0" fill="#E6EDF5" font-weight="700">PetClinic</text>
 <text x="298.0" y="429.0" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="13.0" fill="#8B9BB0">:8890/actuator/health</text>
@@ -104,8 +104,8 @@
 <text x="800.0" y="552" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="30" fill="#3FD07A" font-weight="700">3</text>
 <text x="800.0" y="580" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="13.5" fill="#8B9BB0">services polled</text>
 <rect x="1064" y="496" width="496" height="104" rx="12" fill="#0F1620" stroke="#243244" stroke-width="1.4"/>
-<text x="1312.0" y="552" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="30" fill="#4C9BE8" font-weight="700">30 × 5s</text>
-<text x="1312.0" y="580" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="13.5" fill="#8B9BB0">retry budget</text>
-<text x="40" y="642" font-family="DejaVu Sans Mono, monospace" font-size="15.5" fill="#8B9BB0">The quality gate and the deploy are one status, not two. The pipeline only ends when all three services answer.</text>
+<text x="1312.0" y="552" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="30" fill="#4C9BE8" font-weight="700">5s</text>
+<text x="1312.0" y="580" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="13.5" fill="#8B9BB0">between attempts</text>
+<text x="40" y="642" font-family="DejaVu Sans Mono, monospace" font-size="15.5" fill="#8B9BB0">The pipeline ends by polling all three services. The SonarQube analysis runs on every build.</text>
 <text x="40" y="670" font-family="DejaVu Sans Mono, monospace" font-size="15.5" fill="#8B9BB0">Maven and JDK 17 come from Jenkins tool bindings, so the agent does not depend on what the host happens to have installed.</text>
 </svg>

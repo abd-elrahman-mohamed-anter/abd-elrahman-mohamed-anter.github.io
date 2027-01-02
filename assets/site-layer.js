@@ -49,8 +49,8 @@
     },
     {
       slug: 'jenkins-sonarqube-pipeline',
-      en: 'Jenkins pipeline: build, gate, then prove it is up',
-      ar: 'pipeline في Jenkins: بناء، ثم بوابة جودة، ثم إثبات أنه يعمل'
+      en: 'Jenkins pipeline: build, scan, then prove it is up',
+      ar: 'pipeline في Jenkins: بناء، ثم تحليل، ثم إثبات أنه يعمل'
     }
   ];
 
@@ -193,6 +193,66 @@
       if (kids[i].tagName === 'DIV') return kids[i];
     }
     return null;
+  }
+
+
+  /* ------------------------------------------------------------------ *
+   * Pipeline rail: the 01..06 sections as a stage list in the margin.
+   * ------------------------------------------------------------------ */
+  function buildRail() {
+    if (!D.getElementById('top') || D.getElementById('sl-rail')) return;
+    var stages = [
+      ['bento', '01', 'About'],
+      ['experience', '02', 'Experience'],
+      ['projects', '03', 'Projects'],
+      ['infra', '04', 'Production'],
+      ['terminal', '05', 'Terminal'],
+      ['contact', '06', 'Contact']
+    ].filter(function (s) { return D.getElementById(s[0]); });
+    if (stages.length < 4) return;
+
+    var rail = D.createElement('nav');
+    rail.id = 'sl-rail';
+    rail.className = 'sl-rail';
+    rail.setAttribute('aria-label', t('sections'));
+    var html = '<div class="sl-rail__track" aria-hidden="true"><div class="sl-rail__fill" id="sl-rail-fill"></div></div>';
+    stages.forEach(function (s) {
+      html += '<a href="#' + s[0] + '" data-stage="' + s[0] + '"><span>' + s[1] + ' ' + s[2] + '</span></a>';
+    });
+    rail.innerHTML = html;
+    D.body.appendChild(rail);
+
+    var links = Array.prototype.slice.call(rail.querySelectorAll('a'));
+    var fill = rail.querySelector('#sl-rail-fill');
+
+    function update() {
+      var vh = W.innerHeight;
+      var mid = W.scrollY + vh * 0.5;
+      var active = null;
+      links.forEach(function (a) {
+        var sec = D.getElementById(a.getAttribute('data-stage'));
+        if (!sec) return;
+        var top = sec.getBoundingClientRect().top + W.scrollY;
+        if (top <= mid) active = a;
+      });
+      links.forEach(function (a) { a.setAttribute('aria-current', a === active ? 'true' : 'false'); });
+      var first = D.getElementById(links[0].getAttribute('data-stage'));
+      var last = D.getElementById(links[links.length - 1].getAttribute('data-stage'));
+      if (first && last && fill) {
+        var start = first.getBoundingClientRect().top + W.scrollY;
+        var end = last.getBoundingClientRect().top + W.scrollY;
+        var p = (W.scrollY + vh * 0.5 - start) / Math.max(1, end - start);
+        fill.style.height = Math.max(0, Math.min(1, p)) * 100 + '%';
+      }
+    }
+    var ticking = false;
+    W.addEventListener('scroll', function () {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(function () { ticking = false; update(); });
+    }, { passive: true });
+    W.addEventListener('resize', update);
+    update();
   }
 
   function ensureScrollableFocusable() {
@@ -660,6 +720,8 @@
     if (lang() === renderedLang) return;
     renderedLang = lang();
     buildColophon(true);
+    var rail = D.getElementById('sl-rail');
+    if (rail) { rail.remove(); buildRail(); }
     var trig = D.getElementById('sl-trigger');
     if (trig) {
       var sr = trig.querySelector('.sl-sr');
@@ -693,11 +755,28 @@
     function later() {
       tries.forEach(function (ms) {
         setTimeout(ensureTrigger, ms);
+        setTimeout(buildRail, ms);
       });
     }
     if (D.readyState === 'complete') later();
     else W.addEventListener('load', later);
     D.addEventListener('keydown', onDocKey);
+
+    // A shared link can carry the language, as in /?lang=ar. The app reads that
+    // on the home page only, so on the other pages apply it here through the
+    // app's own switch, which also saves the choice for the next page.
+    var langDone = false;
+    function applyUrlLang() {
+      if (langDone) return;
+      var m = /[?&]lang=(ar|en)\b/.exec(W.location.search);
+      if (!m) return;
+      if (lang() === m[1]) { langDone = true; return; }
+      var btn = D.querySelector('header button[lang]');
+      if (!btn) return;
+      langDone = true;
+      btn.click();
+    }
+    [400, 1200, 2500].forEach(function (ms) { setTimeout(applyUrlLang, ms); });
     D.addEventListener('click', function (e) {
       var opener = e.target.closest('[data-sl-open]');
       if (opener) {

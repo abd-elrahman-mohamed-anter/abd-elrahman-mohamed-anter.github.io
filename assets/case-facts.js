@@ -16,8 +16,8 @@
   var FACTS = {
     'petclinic-devsecops-openshift': [
       { n: '2', en: 'GitHub Actions workflows', ar: 'workflow في GitHub Actions' },
-      { n: '84', en: 'pipeline steps', ar: 'خطوة في الـpipeline' },
-      { n: '18', en: 'Kubernetes manifests', ar: 'ملف manifest لـKubernetes' },
+      { n: '39', en: 'pipeline steps', ar: 'خطوة في الـpipeline' },
+      { n: '17', en: 'Kubernetes manifests', ar: 'ملف manifest لـKubernetes' },
       { n: '22', en: 'Kubernetes objects', ar: 'كائن Kubernetes' }
     ],
     'vulnerability-scanning-on-eks': [
@@ -34,7 +34,7 @@
     ],
     'eks-terraform-argocd-prometheus': [
       { n: '16', en: 'Terraform resources', ar: 'مورد Terraform' },
-      { n: '29', en: 'Kubernetes manifests', ar: 'ملف manifest لـKubernetes' },
+      { n: '28', en: 'Kubernetes manifests', ar: 'ملف manifest لـKubernetes' },
       { n: '82', en: 'Kubernetes objects', ar: 'كائن Kubernetes' },
       { n: '5', en: 'Prometheus scrape jobs', ar: 'هدف جمع في Prometheus' }
     ],
@@ -46,7 +46,7 @@
     ],
     'jenkins-sonarqube-pipeline': [
       { n: '5', en: 'Jenkinsfile stages', ar: 'مرحلة في الـJenkinsfile' },
-      { n: '19', en: 'pipeline steps', ar: 'خطوة في الـpipeline' },
+      { n: '7', en: 'shell steps in the Jenkinsfile', ar: 'أمر shell في الـJenkinsfile' },
       { n: '3', en: 'Dockerfiles', ar: 'ملف Dockerfile' },
       { n: '6', en: 'services in Compose', ar: 'خدمة في Compose' }
     ]
